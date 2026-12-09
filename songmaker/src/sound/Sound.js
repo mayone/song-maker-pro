@@ -1,10 +1,35 @@
 import { SoundTrack } from './Track'
 // import {RenderOffline} from './RenderOffline'
 import * as Tone from 'tone'
-import { Offline, Synth, Transport, Player, Time, Oscillator, Gain } from 'tone'
+import { Offline, Synth, Transport, Player, Time, Oscillator, Gain, Compressor, getDestination } from 'tone'
 import { EventEmitter } from 'events'
 import * as toWav from 'audiobuffer-to-wav'
 import { TONAL_URLS } from '../data/SoundPalettes'
+
+// The sum of all voices can go above full scale on loud beats, and the audio
+// output then clips. A compressor with no attack, no knee, and a high ratio
+// holds the peaks near this level. Tone's Limiter (3 ms attack, soft knee)
+// lets the drum transients through.
+const OUTPUT_LIMIT_DB = -3
+const OUTPUT_LIMIT_RATIO = 20
+
+// A DynamicsCompressorNode always adds a makeup gain of
+// (1 / full-range gain) ^ 0.6, which makes the whole song louder. This gain
+// (in dB) removes it, so the level below the threshold does not change.
+const MAKEUP_COMPENSATION_DB = 0.6 * OUTPUT_LIMIT_DB * (1 - 1 / OUTPUT_LIMIT_RATIO)
+
+function limitOutput(destination) {
+    destination.chain(
+        new Compressor({
+            threshold: OUTPUT_LIMIT_DB,
+            ratio: OUTPUT_LIMIT_RATIO,
+            knee: 0,
+            attack: 0,
+            release: 0.1
+        }),
+        new Gain(MAKEUP_COMPENSATION_DB, 'decibels')
+    )
+}
 
 function makeWavFromBuffer(buffer, id) {
     const anchor = document.createElement('a')
@@ -37,6 +62,8 @@ export class Sound extends EventEmitter {
         Transport.loop = true
         Tone.context.lookAhead = 0.1
         Tone.context.updateInterval = 0.01
+
+        limitOutput(getDestination())
 
         this.options.on('change', () => {
             Transport.bpm.value = this.options.tempo
@@ -153,7 +180,8 @@ export class Sound extends EventEmitter {
         const tempo = this.options.tempo
         this.emit('export-start')
 
-        Tone.Offline(async ({ transport }) => {
+        Tone.Offline(async ({ transport, destination }) => {
+            limitOutput(destination)
             // Set Transport BPM
             transport.bpm.value = tempo
             //play one of the samples when they all load
