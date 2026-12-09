@@ -5,7 +5,6 @@ import { Offline, Synth, Transport, Player, Time, Oscillator, Gain } from 'tone'
 import { EventEmitter } from 'events'
 import * as toWav from 'audiobuffer-to-wav'
 import { TONAL_URLS } from '../data/SoundPalettes'
-import * as cloneDeep from 'clone-deep'
 
 function makeWavFromBuffer(buffer, id) {
     const anchor = document.createElement('a')
