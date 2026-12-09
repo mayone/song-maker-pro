@@ -36,8 +36,8 @@ importers:
         specifier: ^2.5.1
         version: 2.5.1
       webrtc-adapter:
-        specifier: ^7.7.0
-        version: 7.7.0
+        specifier: ^9.0.6
+        version: 9.0.6
     devDependencies:
       copy-webpack-plugin:
         specifier: ^14.0.0
@@ -1305,10 +1305,6 @@ packages:
     resolution: {integrity: sha512-bpowRfGjEPe8t9R6fJIzhwmyCGAXwKvxBUsgJm+bJukwdcWmUXbMo7p22w7aYmQBPQTUMNqMV39YX0kMou3z8w==}
     engines: {node: '>= 18'}
 
-  rtcpeerconnection-shim@1.2.15:
-    resolution: {integrity: sha512-C6DxhXt7bssQ1nHb154lqeL0SXz5Dx4RczXZu2Aa/L1NJFnEVDxFwCBo3fqtuljhHIGceg5JKBV4XJ0gW5JKyw==}
-    engines: {node: '>=6.0.0', npm: '>=3.10.0'}
-
   run-applescript@7.1.0:
     resolution: {integrity: sha512-DPe5pVFaAsinSaV6QjQ6gdiedWDcRCbUuiQfQa2wmWV7+xC9bGulGI8+TdRmoFkAPaBXk8CrAbnlY2ISniJ47Q==}
     engines: {node: '>=18'}
@@ -1352,8 +1348,8 @@ packages:
       webpack:
         optional: true
 
-  sdp@2.12.0:
-    resolution: {integrity: sha512-jhXqQAQVM+8Xj5EjJGVweuEzgtGWb3tmEEpl3CLP3cStInSbVHSg0QWOGQzNq8pSID4JkpeV2mPqlMDLrm0/Vw==}
+  sdp@3.2.3:
+    resolution: {integrity: sha512-UYuY3JFaVa7Zc+rxxi8iblwD7mdloGxCzMEQIJPcCLiHKjjqMqLsruMkI+emgnYARkfHk4o7seEETABc4bwokg==}
 
   selfsigned@5.5.0:
     resolution: {integrity: sha512-ftnu3TW4+3eBfLRFnDEkzGxSF/10BJBkaLJuBHZX0kiPS7bRdlpZGu6YGt4KngMkdTwJE6MbjavFpqHvqVt+Ew==}
@@ -1603,8 +1599,8 @@ packages:
       webpack-cli:
         optional: true
 
-  webrtc-adapter@7.7.0:
-    resolution: {integrity: sha512-7Bp9OBnx642oJRkom1tNAbeJjUadAq2rh5xLL9YXPw5hVyt2h4hHr5bcoPYDs1stp/mZHSPSQA34YISdnr0DBQ==}
+  webrtc-adapter@9.0.6:
+    resolution: {integrity: sha512-CHbl2ZQbxx164IgWRgzJno4hWtM4tFbRam1QfI3Yxhs3w/DvqluVxVWeXs3oL5/fbGkSNLKo0Ty5MgUWceNhog==}
     engines: {node: '>=6.0.0', npm: '>=3.10.0'}
 
   wildcard@2.0.1:
@@ -2878,10 +2874,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  rtcpeerconnection-shim@1.2.15:
-    dependencies:
-      sdp: 2.12.0
-
   run-applescript@7.1.0: {}
 
   safe-buffer@5.2.1: {}
@@ -2910,7 +2902,7 @@ snapshots:
     optionalDependencies:
       webpack: 5.113.0(clean-css@5.3.3)(html-minifier-terser@7.2.0)(postcss@8.5.34)(webpack-cli@7.3.3)
 
-  sdp@2.12.0: {}
+  sdp@3.2.3: {}
 
   selfsigned@5.5.0:
     dependencies:
@@ -3207,10 +3199,9 @@ snapshots:
       - svgo
       - uglify-js
 
-  webrtc-adapter@7.7.0:
+  webrtc-adapter@9.0.6:
     dependencies:
-      rtcpeerconnection-shim: 1.2.15
-      sdp: 2.12.0
+      sdp: 3.2.3
 
   wildcard@2.0.1: {}
 
