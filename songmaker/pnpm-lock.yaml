@@ -21,8 +21,8 @@ importers:
         specifier: ^1.1.2
         version: 1.1.2
       pitchfinder:
-        specifier: ^2.3.1
-        version: 2.3.1
+        specifier: ^2.3.4
+        version: 2.3.4
       simplex-noise:
         specifier: ^2.4.0
         version: 2.4.0
@@ -1199,8 +1199,8 @@ packages:
     resolution: {integrity: sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==}
     engines: {node: '>=12'}
 
-  pitchfinder@2.3.1:
-    resolution: {integrity: sha512-lYZo2J9i6OV769VKGpeEpvotc7GSLS98iP8ZyRurhZZDIpyDt09dBG+Z4+amx8379pQ83AjI9Pde8//4R7Rc1Q==}
+  pitchfinder@2.3.4:
+    resolution: {integrity: sha512-GK1bWPaS1p2fB8ZUh1qXi/6iA55qxLoAS9NgqvReM5+tlUr1ch3dJvO9pikp7qpWLI7FlQBQhsl9eOwR6GAPwg==}
 
   pkijs@3.4.3:
     resolution: {integrity: sha512-V9kOzaItwDgqlryhXysQsAXUEKi5O7kqWUaP3dXI7MLvkPqWWMb4wVb1QAtmEDCKI+XIAINsZoNKMFF7sZb1eg==}
@@ -2770,7 +2770,7 @@ snapshots:
 
   picomatch@4.0.7: {}
 
-  pitchfinder@2.3.1: {}
+  pitchfinder@2.3.4: {}
 
   pkijs@3.4.3:
     dependencies:
