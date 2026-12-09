@@ -9,8 +9,8 @@ export function decodeMidi(data, options, percussion, instrument) {
         const time = fromTicks(event.time, options)
         instrument.add(time, event.note, duration)
     })
-    //track 2 is the percussion
-    groupIntoNotes(midi.tracks[2]).forEach(event => {
+    //track 2 is the percussion. The encoder leaves it out when a song has no percussion notes.
+    groupIntoNotes(midi.tracks[2] || []).forEach(event => {
         // check if it's a snare (see encoder.js)
         const note = ([39, 76, 38, 60].includes(event.note)) ? 1 : 0;
         const duration = fromTicks(event.duration, options)
