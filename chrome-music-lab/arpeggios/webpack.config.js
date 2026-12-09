@@ -33,6 +33,11 @@ module.exports = {
 		static: {
 			directory: path.join(__dirname, '/'),
 		},
+		// index.html loads ./dist/build/Main.js, so serve the in-memory bundle
+		// there instead of the files that an earlier build left in dist/
+		devMiddleware: {
+			publicPath: "/dist/",
+		},
 		compress: true,
 		port: 9000,
 	},
