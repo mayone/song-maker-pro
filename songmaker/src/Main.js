@@ -219,7 +219,9 @@ bottom.on('play-from-selector', start => {
     sound.resumeContext()
     if (start) {
         let duration = (songOptions.totalBeats * 60 / songOptions.tempo)
-        let offset = duration * inputManager.selector.position.x / songOptions.totalSubBeats
+        // The column is -1 while the selector is hidden. Start at column 0 then.
+        let column = Math.max(0, inputManager.selector.position.x)
+        let offset = duration * column / songOptions.totalSubBeats
         sound.start('+.1', offset)
     } else {
         sound.stop()
