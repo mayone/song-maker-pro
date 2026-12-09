@@ -1,4 +1,4 @@
-import { SAVE_URL_PATH, MIDI_URL_PATH, DATA_URL_PATH, SITE_URL_PATH } from 'data/Config'
+import { SAVE_URL_PATH, MIDI_URL_PATH, DATA_URL_PATH, SITE_URL_PATH, MIDI_FILES_URL_PATH } from 'data/Config'
 import { Url } from './Url'
 import { EventEmitter } from 'events'
 
@@ -56,7 +56,7 @@ export class Cloud {
     async load(id) {
         this.emitter.emit('load-start', id)
         //get the midi file and midi data from the url
-        const midiPromise = fetch(`https://storage.googleapis.com/song-maker-midifiles-prod/${id}.mid`,).then(ret => {
+        const midiPromise = fetch(`${MIDI_FILES_URL_PATH}/${id}.mid`,).then(ret => {
             if (ret.ok) {
                 return ret.arrayBuffer()
             } else {

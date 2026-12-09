@@ -46,7 +46,24 @@ module.exports = {
         // Web MIDI access and the MIDI keyboard promise rejects.
         client: {
             overlay: { warnings: false, runtimeErrors: false }
-        }
+        },
+        // /song/<id> and /embed/<id> are app pages
+        historyApiFallback: true,
+        // Save and load songs with the live Song Maker. Its save and data
+        // endpoints send no CORS headers, and its MIDI bucket allows only its
+        // own origin, so the browser must reach them through this server.
+        proxy: [
+            {
+                context: ['/Song-Maker/save', '/Song-Maker/data'],
+                target: 'https://musiclab.chromeexperiments.com',
+                changeOrigin: true
+            },
+            {
+                context: ['/song-maker-midifiles-prod'],
+                target: 'https://storage.googleapis.com',
+                changeOrigin: true
+            }
+        ]
     },
 
     resolve: {
@@ -61,7 +78,10 @@ module.exports = {
         new webpack.ProgressPlugin(),
         new HtmlWebpackPlugin({
             title: 'Song Maker',
-            favicon: 'images/favicon.png'
+            favicon: 'images/favicon.png',
+            // The app loads audio/ and images/ with relative URLs, which must
+            // resolve from the root on /song/<id> pages too
+            base: '/'
         }),
         new CopyPlugin({
             patterns: [
