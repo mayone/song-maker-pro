@@ -300,6 +300,13 @@
   }
 }
 
+// some devices don't hide the Address/URL bar so we need a more compact layout
+@media (max-height: 330px) {
+  #bottom {
+    height: 80px;
+  }
+}
+
 #bottom-left {
   top: 50%;
   transform: translate(0, -50%);
