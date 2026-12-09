@@ -31,6 +31,26 @@ function limitOutput(destination) {
     )
 }
 
+// The WAV export renders this much after the last column, so that the notes
+// that still ring are in the file. Percussion samples play for up to 1.5 s.
+const EXPORT_TAIL_SECONDS = 2
+// The export fades out over its last samples, so that it does not end with a click
+const EXPORT_FADE_SECONDS = 0.05
+// The output compressor of a new offline context needs about 75 ms to settle,
+// and it turns the first note down by up to 5 dB until then. The export
+// renders this much silence first and then cuts it off.
+const EXPORT_PRE_ROLL_SECONDS = 0.3
+
+function fadeOutEnd(audioBuffer, seconds) {
+    const n = Math.min(audioBuffer.length, Math.round(seconds * audioBuffer.sampleRate))
+    for (let c = 0; c < audioBuffer.numberOfChannels; c++) {
+        const data = audioBuffer.getChannelData(c)
+        for (let i = 0; i < n; i++) {
+            data[data.length - n + i] *= 1 - (i + 1) / n
+        }
+    }
+}
+
 function makeWavFromBuffer(buffer, id) {
     const anchor = document.createElement('a')
     document.body.appendChild(anchor)
@@ -192,9 +212,11 @@ export class Sound extends EventEmitter {
                 instrumentTrack.syncWithMidiTrack()
                 percussionTrack.syncWithMidiTrack()
                 // Start Transport
-                transport.start()
+                transport.start(EXPORT_PRE_ROLL_SECONDS)
             }
-        }, songLength).then((buffer) => {
+        }, EXPORT_PRE_ROLL_SECONDS + songLength + EXPORT_TAIL_SECONDS).then((rendered) => {
+            const buffer = rendered.slice(EXPORT_PRE_ROLL_SECONDS)
+            fadeOutEnd(buffer.get(), EXPORT_FADE_SECONDS)
             makeWavFromBuffer(buffer, id)
             this.emit('export-complete')
             this.percussionTrack.instrument.reset()

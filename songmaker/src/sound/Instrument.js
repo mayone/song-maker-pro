@@ -14,7 +14,9 @@ export class Instrument {
         this.options = options
         this.isPercussion = isPercussion
         this.samplerArray = {}
-        this.defaultVolume = ignoreEvents ? -11 : -6
+        // The WAV export (ignoreEvents) uses the playback level. The output
+        // limiter keeps both below full scale.
+        this.defaultVolume = -6
         this.onload = onload
         this.ignoreEvents = ignoreEvents
         this.currentInstrument = null
