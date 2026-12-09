@@ -30,8 +30,8 @@ importers:
         specifier: ^1.6.0
         version: 1.6.0
       tone:
-        specifier: ^14.7.58
-        version: 14.7.58
+        specifier: ^15.1.22
+        version: 15.1.22
       webmidi:
         specifier: ^3.3.1
         version: 3.3.1
@@ -74,9 +74,6 @@ importers:
         version: 6.2.1(supports-color@8.1.1)(webpack-cli@7.3.3)(webpack@5.113.0)
 
 packages:
-
-  '@babel/runtime@7.12.5':
-    resolution: {integrity: sha512-plcc+hbExy3McchJCEQG3knOsuh3HH+Prx1P6cLIkET/0dLuQDEnrT+s27Axgc9bqfsmNUNHfscgMUdBpC9xfg==}
 
   '@babel/runtime@7.29.17':
     resolution: {integrity: sha512-CvlZdpED5dsu21yK0DfpXksJWt1zeW09lY49hp7P9cA5Qedx/QkwEs1PfluSJjijH9i94oT9LmtgGWlPY8ISzw==}
@@ -503,9 +500,9 @@ packages:
   audiobuffer-to-wav@1.0.0:
     resolution: {integrity: sha512-CAoir4NRrAzAgYo20tEMiKZR84coE8bq/L+H2kwAaULVY4+0xySsEVtNT5raqpzmH6y0pqzY6EmoViLd9W8F/w==}
 
-  automation-events@3.0.2:
-    resolution: {integrity: sha512-dlhjhSK/EF2aNjBtR/s41rbKsDSCT1sRreO8g6D39+bgY/rk+mmLX3Bhned4Q3ljT79T4T+ydsSOXT5zIt1aqw==}
-    engines: {node: '>=10.15.3'}
+  automation-events@7.1.19:
+    resolution: {integrity: sha512-cD+TLhJTI0q4AI3ktd353lrGZiVa9AchowSDzQzzGjSoYe22js4vlS32VUtWuaulghi1Yq0KYNWKk9wWuGymPA==}
+    engines: {node: '>=18.2.0'}
 
   baseline-browser-mapping@2.11.43:
     resolution: {integrity: sha512-eIcauK+vxL4+QPckplIkzxBlJtVec3UlcoOQJIDr43rq+SmUTdfw/qzGx7MqjBYoE5VbwyZU4QYP7qlm9wI+9w==}
@@ -1301,9 +1298,6 @@ packages:
   reflect-metadata@0.2.2:
     resolution: {integrity: sha512-urBwgfrvVP/eAyXx4hluJivBKzuEbSQs9rKWCrCkbSxNv8mxPcUZKeuoF3Uy4mJl3Lwprp6yy5/39VWigZ4K6Q==}
 
-  regenerator-runtime@0.13.7:
-    resolution: {integrity: sha512-a54FxoJDIr27pgf7IgeQGxmqUNYrcV338lf/6gH456HZ/PhX+5BcwHXG9ajESmwe6WRO0tAzRUrRmNONWgkrew==}
-
   relateurl@0.2.7:
     resolution: {integrity: sha512-G08Dxvm4iDN3MLM0EsP62EDV9IuhXPR6blNz6Utcp7zyV3tr4HVNINt6MpaRWbxoOHT3Q7YN2P+jaHX8vUbgog==}
     engines: {node: '>= 0.10'}
@@ -1431,8 +1425,8 @@ packages:
     resolution: {integrity: sha512-UjgapumWlbMhkBgzT7Ykc5YXUT46F0iKu8SGXq0bcwP5dz/h0Plj6enJqjz1Zbq2l5WaqYnrVbwWOWMyF3F47g==}
     engines: {node: '>=0.10.0'}
 
-  standardized-audio-context@25.1.5:
-    resolution: {integrity: sha512-cEV4DlBl5WRRVLfMhrY5f0njjdJSxP6fPeudj9q6+DFDHyRyKstDjrNn+xTDtAbh/gK1Z2KwDYp3ztH1eljbfw==}
+  standardized-audio-context@25.3.77:
+    resolution: {integrity: sha512-Ki9zNz6pKcC5Pi+QPjPyVsD9GwJIJWgryji0XL9cAJXMGyn+dPOf6Qik1AHei0+UNVcc4BOCa0hWLBzlwqsW/A==}
 
   statuses@1.5.0:
     resolution: {integrity: sha512-OpZ3zP+jT1PI7I8nemJX4AKmAX070ZkYPVWV/AaKTJl+tXCTGyVdC1a4SL8RUQYEwk/f34ZX8UTykN68FwrqAA==}
@@ -1493,8 +1487,8 @@ packages:
     resolution: {integrity: sha512-o5sSPKEkg/DIQNmH43V0/uerLrpzVedkUh8tGNvaeXpfpuwjKenlSox/2O/BTlZUtEe+JG7s5YhEz608PlAHRA==}
     engines: {node: '>=0.6'}
 
-  tone@14.7.58:
-    resolution: {integrity: sha512-OzXsCkmaU/tLcNBc4M4dzHAjBzUGm+29DbWmAkAcCvpzWkLqo61RTcJa8tmS63F/7JHPiAJEOpuInMXw3mCvIg==}
+  tone@15.1.22:
+    resolution: {integrity: sha512-TCScAGD4sLsama5DjvTUXlLDXSqPealhL64nsdV1hhr6frPWve0DeSo63AKnSJwgfg55fhvxj0iPPRwPN5o0ag==}
 
   tree-dump@1.1.0:
     resolution: {integrity: sha512-rMuvhU4MCDbcbnleZTFezWsaZXRFemSqAM+7jPnzUl1fo9w3YEKOxAeui0fz3OI4EU4hf23iyA7uQRVko+UaBA==}
@@ -1640,10 +1634,6 @@ packages:
     engines: {node: '>=20'}
 
 snapshots:
-
-  '@babel/runtime@7.12.5':
-    dependencies:
-      regenerator-runtime: 0.13.7
 
   '@babel/runtime@7.29.17': {}
 
@@ -2133,10 +2123,10 @@ snapshots:
 
   audiobuffer-to-wav@1.0.0: {}
 
-  automation-events@3.0.2:
+  automation-events@7.1.19:
     dependencies:
-      '@babel/runtime': 7.12.5
-      tslib: 2.0.3
+      '@babel/runtime': 7.29.17
+      tslib: 2.9.1
 
   baseline-browser-mapping@2.11.43: {}
 
@@ -2878,8 +2868,6 @@ snapshots:
 
   reflect-metadata@0.2.2: {}
 
-  regenerator-runtime@0.13.7: {}
-
   relateurl@0.2.7: {}
 
   renderkid@3.0.0:
@@ -3025,11 +3013,11 @@ snapshots:
 
   source-map@0.6.1: {}
 
-  standardized-audio-context@25.1.5:
+  standardized-audio-context@25.3.77:
     dependencies:
-      '@babel/runtime': 7.12.5
-      automation-events: 3.0.2
-      tslib: 2.0.3
+      '@babel/runtime': 7.29.17
+      automation-events: 7.1.19
+      tslib: 2.9.1
 
   statuses@1.5.0: {}
 
@@ -3077,10 +3065,10 @@ snapshots:
 
   toidentifier@1.0.1: {}
 
-  tone@14.7.58:
+  tone@15.1.22:
     dependencies:
-      standardized-audio-context: 25.1.5
-      tslib: 2.0.3
+      standardized-audio-context: 25.3.77
+      tslib: 2.9.1
 
   tree-dump@1.1.0(tslib@2.0.3):
     dependencies:
