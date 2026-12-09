@@ -9,7 +9,7 @@
     "events": "^3.3.0",
     "midi-file": "^1.2.4",
     "pitchfinder": "^2.3.4",
-    "simplex-noise": "^2.4.0",
+    "simplex-noise": "^4.0.3",
     "tinycolor2": "^1.6.0",
     "tone": "^14.7.58",
     "webmidi": "^2.5.1",

@@ -1,4 +1,4 @@
-import SimplexNoise from 'simplex-noise'
+import { createNoise2D } from 'simplex-noise'
 import tinycolor from 'tinycolor2'
 import { midiToColor, red } from 'data/Colors'
 import { Ease } from 'data/Ease'
@@ -30,7 +30,7 @@ export class MicrophoneRenderer {
         this.arrowTimeout = false
         this.arrowH = 7
         this.step = TWO_PI / 40
-        this.simplex = new SimplexNoise()
+        this.noise2D = createNoise2D()
         this.probability = 0
         this.pitch = 48
         this.pitchIndex = false
@@ -75,7 +75,7 @@ export class MicrophoneRenderer {
         context.lineWidth = dpi
         context.beginPath()
         for (let angle = 0; angle < TWO_PI; angle += this.step) {
-            // let noise = this.simplex.noise2D(time / 750, angle * time / 2000)
+            // let noise = this.noise2D(time / 750, angle * time / 2000)
             let r = radius + 12 * this.amp /* + noise * 3 * this.amp */
             let x = xOffset + this.cx + r * Math.cos(angle)
             let y = yOffset + this.cy + r * Math.sin(angle)
