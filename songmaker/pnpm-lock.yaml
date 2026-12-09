@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@tweenjs/tween.js':
-        specifier: ^18.6.4
-        version: 18.6.4
+        specifier: ^25.0.0
+        version: 25.0.0
       audiobuffer-to-wav:
         specifier: ^1.0.0
         version: 1.0.0
@@ -354,8 +354,8 @@ packages:
     resolution: {integrity: sha512-C2Xj8FZ0uHWeCXXqX5B4/gVFQmtSkiuOolzAgutjTfseNOHT3pUjljDZsTSxXFGgio54bCzVFqmEOUrIVk8RDA==}
     engines: {node: '>=20.0.0'}
 
-  '@tweenjs/tween.js@18.6.4':
-    resolution: {integrity: sha512-lB9lMjuqjtuJrx7/kOkqQBtllspPIN+96OvTCeJ2j5FEzinoAXTdAMFnDAQT1KVPRlnYfBrqxtqP66vDM40xxQ==}
+  '@tweenjs/tween.js@25.0.0':
+    resolution: {integrity: sha512-XKLA6syeBUaPzx4j3qwMqzzq+V4uo72BnlbOjmuljLrRqdsd3qnzvZZoxvMHZ23ndsRS4aufU6JOZYpCbU6T1A==}
 
   '@types/body-parser@2.2.0':
     resolution: {integrity: sha512-2xqOfKcCjEVvPzOqRa3Db4+CzY45+urO0ib+EvtV5G8z2SRhjVsEI8C6fXZjd0gLEszk27Z3UTpSgTI5Nh5QTg==}
@@ -1935,7 +1935,7 @@ snapshots:
       tslib: 2.9.1
       tsyringe: 4.10.0
 
-  '@tweenjs/tween.js@18.6.4': {}
+  '@tweenjs/tween.js@25.0.0': {}
 
   '@types/body-parser@2.2.0':
     dependencies:

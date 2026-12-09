@@ -1,7 +1,8 @@
 import * as Tone from 'tone'
 import { Part, Time } from 'tone'
 import { Instrument } from './Instrument'
-import TWEEN from '@tweenjs/tween.js'
+import { Tween, Easing } from '@tweenjs/tween.js'
+import { tweens } from 'grid/AnimationFrame'
 
 export class SoundTrack {
     constructor(options, midiTrack, isPercussion, onload, ignoreEvents = false) {
@@ -60,10 +61,10 @@ export class SoundTrack {
         this.playNote(e.note, duration, time, velocity)
 
         //add an envelope to the event
-        const envDecay = new TWEEN.Tween(e).to({ envelope: 0 }, duration * 1000)
-            .easing(TWEEN.Easing.Quadratic.Out)
+        const envDecay = new Tween(e).group(tweens).to({ envelope: 0 }, duration * 1000)
+            .easing(Easing.Quadratic.Out)
             .start()
-        const envAttack = new TWEEN.Tween(e).to({ envelope: 1 }, 20)
+        const envAttack = new Tween(e).group(tweens).to({ envelope: 1 }, 20)
             .delay(Tone.context.lookAhead * 1000)
             .start()
             .chain(envDecay)

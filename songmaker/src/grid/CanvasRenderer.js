@@ -1,7 +1,8 @@
 import tinycolor from 'tinycolor2'
 import { Context2d } from './Context2d'
 import { blue, blue08, veryLightGrayFill } from 'data/Colors'
-import TWEEN from '@tweenjs/tween.js'
+import { Tween, Easing } from '@tweenjs/tween.js'
+import { tweens } from './AnimationFrame'
 
 export class CanvasRenderer extends Context2d {
     constructor(...args) {
@@ -51,11 +52,12 @@ export class CanvasRenderer extends Context2d {
 
     flashSelector() {
         this.selector.opacity = 1
-        new TWEEN.Tween(this.selector)
+        new Tween(this.selector)
+            .group(tweens)
             .to({ opacity: 0 }, 80)
             .repeat(1)
             .yoyo(true)
-            .easing(TWEEN.Easing.Cubic.InOut)
+            .easing(Easing.Cubic.InOut)
             .start()
     }
 

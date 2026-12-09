@@ -2,7 +2,8 @@ import 'style/canvas.scss'
 import { NotesArray } from './NotesArray'
 import { EventEmitter } from 'events'
 import { indexToPitch, pitchToIndex } from 'data/ScaleMap'
-import TWEEN from '@tweenjs/tween.js'
+import { Tween } from '@tweenjs/tween.js'
+import { tweens } from './AnimationFrame'
 
 /*
  * Keeps:
@@ -168,7 +169,8 @@ export class AbstractInstrument extends EventEmitter {
         if (index < 0) return
         if (this.beatsState[index] === undefined) return
         this.beatsState[index].on = 1
-        new TWEEN.Tween(this.beatsState[index])
+        new Tween(this.beatsState[index])
+            .group(tweens)
             .to({ on: 0 }, this.playHeadDuration)
             .start()
             .onComplete(o => { o.on = 0 })

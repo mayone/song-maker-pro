@@ -1,10 +1,14 @@
-import TWEEN from '@tweenjs/tween.js'
+import { Group } from '@tweenjs/tween.js'
+
+// The tweens of the whole app. tween.js 25 does not add a new tween to a global
+// group, so each tween joins this group with .group(tweens).
+export const tweens = new Group()
 
 // all of the animation frame callbacks
 const callbacks = []
 
 function loop(t) {
-    TWEEN.update(t)
+    tweens.update(t)
     requestAnimationFrame(loop)
     callbacks.forEach(cb => cb(t))
 }

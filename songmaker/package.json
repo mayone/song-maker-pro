@@ -4,7 +4,7 @@
   "main": "index.html",
   "license": "MIT",
   "dependencies": {
-    "@tweenjs/tween.js": "^18.6.4",
+    "@tweenjs/tween.js": "^25.0.0",
     "audiobuffer-to-wav": "^1.0.0",
     "events": "^3.3.0",
     "midi-file": "^1.2.4",
