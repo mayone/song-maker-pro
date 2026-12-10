@@ -1,0 +1,13 @@
+diff --git a/lib/detectors/macleod.js b/lib/detectors/macleod.js
+index 8730705173c591b4fbaf3fe5de080df87b60906c..e5dbdbe11282bbef4f09847a6940f108a65d0b78 100644
+--- a/lib/detectors/macleod.js
++++ b/lib/detectors/macleod.js
+@@ -75,7 +75,7 @@ function Macleod(params) {
+             divisorM =
+                 squaredBufferSum[float32AudioBuffer.length - 1 - tau] +
+                     squaredBufferSum[float32AudioBuffer.length - 1] -
+-                    squaredBufferSum[tau];
++                    (tau > 0 ? squaredBufferSum[tau - 1] : 0);
+             for (var i = 0; i < float32AudioBuffer.length - tau; i++) {
+                 acf += float32AudioBuffer[i] * float32AudioBuffer[i + tau];
+             }

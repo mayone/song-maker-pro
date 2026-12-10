@@ -5,6 +5,7 @@ settings:
   excludeLinksFromLockfile: false
 
 patchedDependencies:
+  pitchfinder@2.3.4: 3c12b57d1ee96e8d5313e3fce0cc67ea713a3ec8ad4ea462a606195ba01824bf
   tone@15.1.22: 7ff2a534c2055a28ff87d1cf4e35ed066a7e6afb3abd983546812c206fc031b0
 
 importers:
@@ -25,7 +26,7 @@ importers:
         version: 1.2.4
       pitchfinder:
         specifier: ^2.3.4
-        version: 2.3.4
+        version: 2.3.4(patch_hash=3c12b57d1ee96e8d5313e3fce0cc67ea713a3ec8ad4ea462a606195ba01824bf)
       simplex-noise:
         specifier: ^4.0.3
         version: 4.0.3
@@ -2787,7 +2788,7 @@ snapshots:
 
   picomatch@4.0.7: {}
 
-  pitchfinder@2.3.4: {}
+  pitchfinder@2.3.4(patch_hash=3c12b57d1ee96e8d5313e3fce0cc67ea713a3ec8ad4ea462a606195ba01824bf): {}
 
   pkijs@3.4.3:
     dependencies:
