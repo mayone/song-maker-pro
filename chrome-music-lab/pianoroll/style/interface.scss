@@ -1,4 +1,4 @@
-@import "common.scss";
+@use "common" as *;
 
 $ButtonSize : 80px;
 $ButtonMargin: 20px;
