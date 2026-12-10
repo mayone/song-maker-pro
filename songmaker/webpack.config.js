@@ -56,15 +56,19 @@ module.exports = {
         // Save and load songs with the live Song Maker. Its save and data
         // endpoints send no CORS headers, and its MIDI bucket allows only its
         // own origin, so the browser must reach them through this server.
+        // A context matches every path that starts with it. The contexts in
+        // front of an id end with "/". Otherwise a path such as
+        // /song-maker-midifiles-prodx/x.html goes to another bucket, which
+        // anyone can create, and its HTML runs on this origin.
         proxy: [
             {
-                context: ['/Song-Maker/save', '/Song-Maker/data'],
+                context: ['/Song-Maker/save', '/Song-Maker/data/'],
                 target: 'https://musiclab.chromeexperiments.com',
                 changeOrigin: true,
                 on: { proxyReq: removeCookies }
             },
             {
-                context: ['/song-maker-midifiles-prod'],
+                context: ['/song-maker-midifiles-prod/'],
                 target: 'https://storage.googleapis.com',
                 changeOrigin: true,
                 on: { proxyReq: removeCookies }
