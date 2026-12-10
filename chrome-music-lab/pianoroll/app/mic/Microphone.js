@@ -14,9 +14,16 @@
  * limitations under the License.
  */
 
-define(["mic/Overlay", "Tone/source/Microphone"], 
-function (Overlay, Mic) {
 
+const AudioRecorder = require('audio-recorder-polyfill');
+window.MediaRecorder = window.MediaRecorder || AudioRecorder || false;
+window.AudioContext = window.AudioContext // Default
+    || window.webkitAudioContext // Safari and old versions of Chrome
+    || false;
+
+
+define(["./Overlay", "tone"],
+function (Overlay, Tone) {
 	var Microphone = function(container, micButton){
 
 		this._container = container;
@@ -36,17 +43,18 @@ function (Overlay, Mic) {
 		this.onstart = function(){};
 		this.onstop = function(){};
 		this.oncancel = function(){};
-		this.onbuffer = function(){};
+        this.onbuffer = function(){};
 
+        const micSupported = Tone.UserMedia.supported && window.AudioContext
 		//check if the mic is supported
-		if (!Mic.supported){
+		if (!micSupported){
 			this._micButton.classList.add("Unsupported");
 			this._micButton.classList.remove("icon-svg_record");
 			this._micButton.classList.add("icon-svg_no_record");
 			this._micButton.addEventListener("click", this._unsupported.bind(this));
 		} else {
 			this._micButton.addEventListener("click", this._startRecording.bind(this));
-		}
+        }
 	};
 
 	Microphone.prototype._startRecording = function(e){

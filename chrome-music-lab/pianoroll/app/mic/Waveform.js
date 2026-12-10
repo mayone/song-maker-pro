@@ -14,6 +14,9 @@
  * limitations under the License.
  */
 
+function map_range(value, low1, high1, low2, high2) {
+    return low2 + (high2 - low2) * (value - low1) / (high1 - low1);
+}
 define([], function () {
 
 	var waveformHeight = 200;
@@ -111,7 +114,7 @@ define([], function () {
 		this.lastPosition = position;
 	};
 
-	Waveform.prototype.draw = function(array, position){
+	Waveform.prototype.drawOld = function(array, position){
 		this.playhead.style.left = (position * 100).toFixed(1) + "%";
 		// var array = buffer.getChannelData(0);		
 		var context = this.context;
@@ -131,6 +134,29 @@ define([], function () {
 			y *= halfHeight;
 			context.fillRect(x, halfHeight - y/2, chunkWidth * 3, y);
 		}
+    };
+    
+	Waveform.prototype.draw = function(array, position){
+		this.playhead.style.left = (position * 100).toFixed(1) + "%";
+		// var array = buffer.getChannelData(0);		
+		var context = this.context;
+		context.clearRect(0, 0, this.width, this.height);
+		context.fillStyle = "rgb(204, 204, 204)";
+		var len = array.length;
+		var height = this.height;
+		var chunkSize = len / this.width;
+		var chunkWidth = 2;
+		var halfHeight = this.height / 2;
+		var lastSample = 0;
+		for (var x = 0; x < this.width * position; x+=chunkWidth){
+            var y = Math.abs(array[Math.floor(x * chunkSize)]);
+            y = map_range(y, 20, 50, 0, 200);
+			// y = Math.pow(y, 0.5);
+			// y = Math.max(lastSample * 0.9, y);
+			// lastSample = y;
+			// y *= halfHeight;
+			context.fillRect(x, halfHeight - y/2, chunkWidth * 3, y);
+        }
 	};
 
 	/**

@@ -1,11 +1,12 @@
-define(["style/overlay.scss", "midiconvert/build/MidiConvert", "interface/Loader", "Tone/core/Transport"],
-    function (overlayStyle, MidiConvert, Loader, Transport) {
+define(["../../style/overlay.scss", "midiconvert", "interface/Loader", "tone"],
+    function (overlayStyle, MidiConvert, Loader, Tone) {
         const MIDI_UPLOAD_MSG_ERROR = 'Only MIDI files will work here.';
         const MIDI_UPLOAD_MSG = 'Drop your MIDI file here.';
+        const Transport = Tone.Transport;
 
-        var Overlay = function (container, roll, interface) {
+        var Overlay = function (container, roll, interf) {
             this._roll = roll;
-            this._interface = interface;
+            this._interface = interf;
             this._withinEnter = false;
             this._loader = null;
             this._timeout = null;

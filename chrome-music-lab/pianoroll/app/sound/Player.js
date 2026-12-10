@@ -14,8 +14,8 @@
  * limitations under the License.
  */
 
-define(["sound/Piano", "sound/Sampler", "sound/Synth"], 
-function (Piano, Sampler, Synth) {
+define(["sound/Piano", "sound/Synth", "tone"],
+function (Piano, Synth, Tone) {
 
 	var Player = function(){
 
@@ -24,12 +24,13 @@ function (Piano, Sampler, Synth) {
 
 		this._piano = new Piano();
 
-		this._sampler = new Sampler();
+		this._sampler = new Tone.Sampler().toDestination();
 
 		this._currentInstrument = this._synth;
 	};
 
 	Player.prototype.setInstrument = function(inst, buffer){
+        
 		this.releaseAll();
 		switch(inst){
 			case "piano" : 
@@ -46,7 +47,7 @@ function (Piano, Sampler, Synth) {
 	};
 
 	Player.prototype.setBuffer = function(buffer, duration, onset){
-		this._sampler.setBuffer(buffer, duration, onset);
+        this._sampler.add('C3', buffer)
 	};
 
 	Player.prototype.triggerAttackRelease = function(note, duration, time, velocity){

@@ -14,50 +14,61 @@
  * limitations under the License.
  */
 
-define(["Tone/core/Buffer", "interface/Loader", "Tone/core/Transport", "fileplayer/Player"], 
-function (Buffer, Loader, Transport, MultiPlayer) {
+define(["tone", "interface/Loader", "fileplayer/Player"],
+function (Tone, Loader, MultiPlayer) {
+    const Buffer = Tone.Buffer;
+    const Transport = Tone.Transport;
 
 	var Piano = function(){
-
-		this._piano = new MultiPlayer("https://gweb-musiclab-site.appspot.com/static/sound/piano", "A0", "C8", 3);
-
 		this._allLoaded = false;
-
-		this._transportWasStarted = false;
-
-		Buffer.on("load", this._onload.bind(this));
-
 		this._loader = null;
 	};
 
-	Piano.prototype.triggerAttackRelease = function(note, duration, time, vel){
+	Piano.prototype.triggerAttackRelease = (note, duration, time, vel) => {
 		if (this._allLoaded){
-			this._piano.triggerAttackRelease(note, duration, time, vel);
+            try {
+                this._piano.triggerAttackRelease(note, duration, time, vel);
+            } catch (e) {
+                // Fixes bug 219984019
+                // Suppress console error "buffer is either not set or not loaded"
+            }
 		}
 	};
 
-	Piano.prototype.releaseAll = function(){
-		this._piano.releaseAll();
+	Piano.prototype.releaseAll = () => {
+        if (this._allLoaded) {
+            this._piano.releaseAll();
+        }
 	};
 
-	Piano.prototype.load = function(){
-		if (!this._allLoaded){
-			this._loader = new Loader("piano");
-			this._piano.load();
-			this._transportWasStarted = Transport.state === "started";
-			if (this._transportWasStarted){
-				Transport.pause();
-			}
-		}
-	};
-
-	Piano.prototype._onload = function(){
-		this._allLoaded = true;
-		this._loader.resolve();
-		if (this._transportWasStarted){
-			Transport.start();
-			this._transportWasStarted = false;
-		}
+	Piano.prototype.load = () => {
+        const urls = {
+            C1: 'C1.mp3',
+            G1: 'G1.mp3',
+            D2: 'D2.mp3',
+            A2: 'A2.mp3',
+            E3: 'E3.mp3',
+            B3: 'B3.mp3',
+            Gb4: 'Gb4.mp3',
+            Db5: 'Db5.mp3',
+            Ab5: 'Ab5.mp3',
+            Eb6: 'Eb6.mp3',
+            Bb6: 'Bb6.mp3',
+            F7: 'F7.mp3',
+        }
+        this._piano = new Tone.Sampler({
+            urls: urls,
+            baseUrl: "https://gweb-musiclab-site.appspot.com/static/sound/piano/",
+            onload: () => {
+                this._allLoaded = true;
+                this._loader.resolve();
+                if (this._transportWasStarted){
+                    Transport.start();
+                    this._transportWasStarted = false;
+                }
+            }
+        },
+        ).toDestination();
 	};
 
 	return Piano;

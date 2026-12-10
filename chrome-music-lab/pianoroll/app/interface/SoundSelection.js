@@ -14,7 +14,15 @@
  * limitations under the License.
  */
 
-define(["style/interface.scss"], function (interfaceStyle) {
+define(["../../style/interface.scss"], function (interfaceStyle) {
+    function isGetUserMediaSupported() {
+        return (
+            !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia) ||
+            !!navigator.getUserMedia ||
+            !!navigator.webkitGetUserMedia ||
+            !!navigator.mozGetUserMedia
+        );
+    }
 
 	var SoundSelection = function(container){
 
@@ -40,8 +48,14 @@ define(["style/interface.scss"], function (interfaceStyle) {
 		this.microphone.id = "Sampler";
 		this.microphone.classList.add("Button");
 		this.microphone.classList.add("icon-svg_record");
-		this.microphone.addEventListener("click", this._clicked.bind(this, "sampler"));
-		this._buttons.appendChild(this.microphone);
+        this._buttons.appendChild(this.microphone);
+        
+        if (isGetUserMediaSupported()) {
+            this.microphone.addEventListener("click", this._clicked.bind(this, "sampler"));
+        } else {
+            this.microphone.style.opacity = 0.5;
+            this.microphone.style.pointerEvents = 'none';
+        }
 
 		//the currently active element
 		this._currentInstrument = "synth";

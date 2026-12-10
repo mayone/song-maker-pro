@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-define(["roll/Note", "interval-tree-1d", "style/roll.scss"], 
+define(["roll/Note", "interval-tree-1d", "../../style/roll.scss"], 
 function (Note, createIntervalTree, rollStyle) {
 	
 	/**
@@ -89,7 +89,7 @@ function (Note, createIntervalTree, rollStyle) {
 		this.clearNotes();
 		//get the min/max data
 		var minNote = Infinity;
-		var maxNote = -Infinity;
+        var maxNote = -Infinity;
 		notes.forEach(function(note){
 			if (note.midiNote > maxNote){
 				maxNote = note.midiNote;
@@ -116,7 +116,7 @@ function (Note, createIntervalTree, rollStyle) {
 				duration = note.noteOff;
 			}
 			this.intervalTree.insert([note.noteOn, note.noteOff, note]);
-		}
+        }
 		//set the width
 		this.width = duration * this.pixelsPerSecond + window.innerWidth * 2;
 		this.element.style.width = this.width;

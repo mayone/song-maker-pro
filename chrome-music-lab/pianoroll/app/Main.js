@@ -14,10 +14,12 @@
  * limitations under the License.
  */
 
-require(["domready", "roll/Roll", "sound/Player", "interface/Interface", "Tone/core/Transport",
-    "midi/preludeInC.json", "startaudiocontext", "style/main.scss", "Tone/core/Tone", "interface/Orientation", "interface/Overlay"],
-    function (domReady, Roll, Player, Interface, Transport, preludeInC,
-        StartAudioContext, mainStyle, Tone, Orientation, Overlay) {
+require(["domready", "roll/Roll", "sound/Player", "interface/Interface", "tone",
+        "../midi/preludeInC.json", "startaudiocontext", "../style/main.scss", "interface/Orientation", "interface/Overlay", "Touchstart"],
+    function (domReady, Roll, Player, Interface, Tone, preludeInC,
+              StartAudioContext, mainStyle, Orientation, Overlay) {
+
+        const Transport = Tone.Transport
 
         domReady(function () {
 
@@ -86,19 +88,24 @@ require(["domready", "roll/Roll", "sound/Player", "interface/Interface", "Tone/c
 
             //send the ready message to the parent
             var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+            var isAndroid = /Android/.test(navigator.userAgent) && !window.MSStream;
 
             //full screen button on iOS
-            if (isIOS) {
-                //make a full screen element and put it in front
-                var iOSTapper = document.createElement("div");
-                iOSTapper.id = "iOSTap";
-                document.body.appendChild(iOSTapper);
-                new StartAudioContext(Tone.context, iOSTapper).then(function () {
-                    iOSTapper.remove();
-                    window.parent.postMessage('ready', '*');
-                });
+            if (isIOS || isAndroid) {
+                // Tone.js fix audio context state on touch devices
+                window.addEventListener('touchstart', function() {
+                    if (Tone.context.state !== 'running') {
+                        Tone.context.resume();
+                    }
+                }, false);
             } else {
-                window.parent.postMessage("ready", "*");
+                document.documentElement.addEventListener('click', function() {
+					if (Tone.context.state !== 'running') {
+						Tone.context.resume();
+					}
+			    }, false);
             }
+
+            window.parent.postMessage("ready", "*");
         });
     });

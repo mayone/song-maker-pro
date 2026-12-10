@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      audio-recorder-polyfill:
+        specifier: 0.4.1
+        version: 0.4.1
       binary-search-bounds:
         specifier: ^2.0.3
         version: 2.0.4
@@ -18,8 +21,8 @@ importers:
         specifier: ^1.0.3
         version: 1.0.3
       jquery:
-        specifier: ^3.5.1
-        version: 3.5.1
+        specifier: 3.6.0
+        version: 3.6.0
       jquery-mousewheel:
         specifier: ^3.1.13
         version: 3.1.13
@@ -29,9 +32,9 @@ importers:
       startaudiocontext:
         specifier: ^1.1.0
         version: 1.2.1
-      teoria:
-        specifier: ^1.11.0
-        version: 1.12.0
+      tone:
+        specifier: 14.7.58
+        version: 14.7.58
     devDependencies:
       css-loader:
         specifier: ^7.1.5
@@ -56,6 +59,10 @@ importers:
         version: 6.2.1(supports-color@8.1.1)(webpack-cli@7.3.3)(webpack@5.113.0)
 
 packages:
+
+  '@babel/runtime@7.29.17':
+    resolution: {integrity: sha512-CvlZdpED5dsu21yK0DfpXksJWt1zeW09lY49hp7P9cA5Qedx/QkwEs1PfluSJjijH9i94oT9LmtgGWlPY8ISzw==}
+    engines: {node: '>=6.9.0'}
 
   '@discoveryjs/json-ext@1.1.0':
     resolution: {integrity: sha512-Xc3VhU02wqZ1HvHRJUwL09HkZSTvidqY5Ya0NXBSYOxAp+Ln9dcJr9fySI+CkONzP3PekQo9WdzCv0PGER/mOA==}
@@ -440,9 +447,6 @@ packages:
     resolution: {integrity: sha512-5cvg6CtKwfgdmVqY1WIiXKc3Q1bkRqGLi+2W/6ao+6Y7gu/RCwRuAhGEzh5B4KlszSuTLgZYuqFqo5bImjNKng==}
     engines: {node: '>= 0.6'}
 
-  accidental-value@1.0.0:
-    resolution: {integrity: sha512-Dug400VXZ95UwXqoSjYa3kUvKSDfOtPQAOerbKY5Tk/9Kf3DW3+sYKJK5qv4//TIwIaG2r5xxRN55OwMxCsN7A==}
-
   acorn@8.19.0:
     resolution: {integrity: sha512-oJlA3XiRm7Cyk6qFD2Jn8ak9B7jSy0qy00ADO3+8dpT0LSjFihQYv4C02LFCSYJV3Q37xYwwRy5m+IpIiUzqWw==}
     engines: {node: '>=0.4.0'}
@@ -467,6 +471,13 @@ packages:
   asn1js@3.1.0:
     resolution: {integrity: sha512-HWYi1THkOqguCiO+vwj09ZkQFD2kKEsejYHAYCtX0D80WVdoDnvRc9IukXX/jeb0T9NRWJnRtqwdbHltnFjwXA==}
     engines: {node: '>=12.0.0'}
+
+  audio-recorder-polyfill@0.4.1:
+    resolution: {integrity: sha512-SS4qVOzuVwlS/tjQdd0uR+9cCKBTkx4jsAdjM+rMNqoTEWf6bMnBSTfv+FO4Zn9ngxviJOxhkgRWWXsAMqM96Q==}
+
+  automation-events@7.1.19:
+    resolution: {integrity: sha512-cD+TLhJTI0q4AI3ktd353lrGZiVa9AchowSDzQzzGjSoYe22js4vlS32VUtWuaulghi1Yq0KYNWKk9wWuGymPA==}
+    engines: {node: '>=18.2.0'}
 
   baseline-browser-mapping@2.11.43:
     resolution: {integrity: sha512-eIcauK+vxL4+QPckplIkzxBlJtVec3UlcoOQJIDr43rq+SmUTdfw/qzGx7MqjBYoE5VbwyZU4QYP7qlm9wI+9w==}
@@ -582,9 +593,6 @@ packages:
         optional: true
       webpack:
         optional: true
-
-  daccord@1.1.0:
-    resolution: {integrity: sha512-LMIBv6VNgcZqD5zQEPps5xT+EyrClJwCzJR9qWGhZ4SoWylPucqtiwIWm9Z7Yla90A017+408HXh6RS4o2qkgw==}
 
   debug@2.6.9:
     resolution: {integrity: sha512-bC7ElrdJaJnPbAP+1EotYvqZsb3ecl5wi6Bfi6BJTUcNowp6cvspg0jXznRTKDjm/E7AdgFBVeAPVMNcKGsHMA==}
@@ -763,9 +771,6 @@ packages:
     resolution: {integrity: sha512-T2UbfbBEF32wiepXIsMlTW9+dDYC6wMh/t/vYA4tuOMKqWz/n3vr1NFSxQiyP+zk2mXsoMA/i/7qV6LKut1t1A==}
     engines: {node: '>= 0.4'}
 
-  helmholtz@2.0.2:
-    resolution: {integrity: sha512-0Pw0Z1W+SxObTKrdyKFZ6n3DV34aAyufdE9/hSRqqfb9q+myVgzlAyTUESr+eHTBX5pKsQgV5wlfexkM+wGnPg==}
-
   http-errors@1.8.1:
     resolution: {integrity: sha512-Kpk9Sm7NmI+RHhnj6OIWDI1d6fIoFAtFt9RLaTMRlg/8w49juAStsrBgp0Dp4OdxdVbRIeKhtCUvoi/RuAhO4g==}
     engines: {node: '>= 0.6'}
@@ -804,9 +809,6 @@ packages:
   interpret@3.1.1:
     resolution: {integrity: sha512-6xwYfHbajpoF0xLW+iwLkhwgvLoZDfjYfoFNu8ftMoXINzwuymNLd9u/KmwtdT2GbR+/Cz66otEGEVVUHX9QLQ==}
     engines: {node: '>=10.13.0'}
-
-  interval-coords@1.1.1:
-    resolution: {integrity: sha512-s7tB4gLonSlNpJ1bIzQUtdehpX7BjdCQnlBfKl6wXNo93/KIrum/DQdKOzbObjTrfYY4IwlRfJI7NZdFoRo0Qw==}
 
   interval-tree-1d@1.0.3:
     resolution: {integrity: sha512-yE3BgAsG+gQP3961TcLLDbKnSyTj5VdHgwKVarmSeIMnvfcHnHkBTH2hRxPhdyo0h/NC/2A2Ri31Km/hioS6GA==}
@@ -875,8 +877,8 @@ packages:
   jquery-mousewheel@3.1.13:
     resolution: {integrity: sha512-GXhSjfOPyDemM005YCEHvzrEALhKDIswtxSHSR2e4K/suHVJKJxxRCGz3skPjNxjJjQa9AVSGGlYjv1M3VLIPg==}
 
-  jquery@3.5.1:
-    resolution: {integrity: sha512-XwIBPqcMn57FxfT+Go5pzySnm4KWkT1Tv7gjrpT1srtf8Weynl6R273VJ5GjkRb51IzMp5nbaPjJXMWeju2MKg==}
+  jquery@3.6.0:
+    resolution: {integrity: sha512-JVzAR/AjBvVt2BmYhxRCSYysDsPcssdmTFnzyLEts9qNwmjmu4JTAMYubEfwVOSwpQ1I1sKKFcxhZCI2buerfw==}
 
   jsmidgen@0.1.5:
     resolution: {integrity: sha512-AcfpCk5gtBkCeWed8eYbzMa/B/AYLXgJfLb+j7C46wEUrwRvTQw/GvdT9daJFoFRCJCuf598wnPeyB2TstpBxA==}
@@ -1023,9 +1025,6 @@ packages:
   node-releases@2.0.67:
     resolution: {integrity: sha512-qgSZT38oj+YV4qyFmdPQEGRFQRP1l8a0wccOECrcrdGl9KldZlCXrEz7uOviThiOWR1KyqiQYeLrf7M9xRi1bg==}
     engines: {node: '>=18'}
-
-  notecoord@1.1.0:
-    resolution: {integrity: sha512-nMJ/uHG9AxMO5lZ0JBb17+T2eU5CbqChAfTJpC0SdvMzguvy4b2iIO7jhdoRdv+k19Nko7XGcmRCSeqd/aGVXA==}
 
   object-inspect@1.14.0:
     resolution: {integrity: sha512-IVgHNlp/jwQX271+Xzoq9LZNTWXxZK+cEOrGBOBxXNbn7fapnZ+Ts6TVMgNOuAezwG2wdtnMX97tTPK6VEnuOQ==}
@@ -1196,9 +1195,6 @@ packages:
       webpack:
         optional: true
 
-  scientific-notation@1.0.2:
-    resolution: {integrity: sha512-F2HBoNIyQf1HSEJfQj/ycE3KLg/Hf74yACkzyZjvSYaiZ5pvqFjmPEvsp4CcudFUdKPCmVEWEZ5AyxHqBsiJRw==}
-
   selfsigned@5.5.0:
     resolution: {integrity: sha512-ftnu3TW4+3eBfLRFnDEkzGxSF/10BJBkaLJuBHZX0kiPS7bRdlpZGu6YGt4KngMkdTwJE6MbjavFpqHvqVt+Ew==}
     engines: {node: '>=18'}
@@ -1258,6 +1254,9 @@ packages:
     resolution: {integrity: sha512-UjgapumWlbMhkBgzT7Ykc5YXUT46F0iKu8SGXq0bcwP5dz/h0Plj6enJqjz1Zbq2l5WaqYnrVbwWOWMyF3F47g==}
     engines: {node: '>=0.10.0'}
 
+  standardized-audio-context@25.3.77:
+    resolution: {integrity: sha512-Ki9zNz6pKcC5Pi+QPjPyVsD9GwJIJWgryji0XL9cAJXMGyn+dPOf6Qik1AHei0+UNVcc4BOCa0hWLBzlwqsW/A==}
+
   startaudiocontext@1.2.1:
     resolution: {integrity: sha512-ooOQhOAoCwzMIRwWd9j7xF8kAMo1Wv7Zfw+q6dWDW5gxJUKx15HJXWDg89GMDqfdle9xsqPv+uioneX+bI643g==}
 
@@ -1282,9 +1281,6 @@ packages:
   tapable@2.3.6:
     resolution: {integrity: sha512-PLvwBVHOkT+I3o03s88ZTNf9xid1+7kS5qGKxIXUsC8iEfpmvRYCzptLiajDcpbS8tVmMUlAFQk9NdgF1UUQWA==}
     engines: {node: '>=6'}
-
-  teoria@1.12.0:
-    resolution: {integrity: sha512-eYuQV8I3gz4Tg/1KmeLClWvXKpnElIT7psION047O4giDgZ2uQxBSAhxSfLCV4gOFP2n3k+GVRzJZ6xw5Kr9wA==}
 
   terser@5.51.4:
     resolution: {integrity: sha512-VPi1CkDvCWLGUVIToctNBG+NdHbSXwOPjHJnQ3pdB0XknaldnI76wSkAFOGxV2ZdkzOP5d6gpQ5c58XvDghRvw==}
@@ -1311,6 +1307,9 @@ packages:
   toidentifier@1.0.1:
     resolution: {integrity: sha512-o5sSPKEkg/DIQNmH43V0/uerLrpzVedkUh8tGNvaeXpfpuwjKenlSox/2O/BTlZUtEe+JG7s5YhEz608PlAHRA==}
     engines: {node: '>=0.6'}
+
+  tone@14.7.58:
+    resolution: {integrity: sha512-OzXsCkmaU/tLcNBc4M4dzHAjBzUGm+29DbWmAkAcCvpzWkLqo61RTcJa8tmS63F/7JHPiAJEOpuInMXw3mCvIg==}
 
   tree-dump@1.1.0:
     resolution: {integrity: sha512-rMuvhU4MCDbcbnleZTFezWsaZXRFemSqAM+7jPnzUl1fo9w3YEKOxAeui0fz3OI4EU4hf23iyA7uQRVko+UaBA==}
@@ -1442,6 +1441,8 @@ packages:
     engines: {node: '>=20'}
 
 snapshots:
+
+  '@babel/runtime@7.29.17': {}
 
   '@discoveryjs/json-ext@1.1.0': {}
 
@@ -1897,8 +1898,6 @@ snapshots:
       mime-types: 3.0.2
       negotiator: 1.1.0
 
-  accidental-value@1.0.0: {}
-
   acorn@8.19.0: {}
 
   ajv-formats@3.0.1:
@@ -1921,6 +1920,13 @@ snapshots:
     dependencies:
       pvtsutils: 1.3.6
       pvutils: 1.2.0
+      tslib: 2.9.1
+
+  audio-recorder-polyfill@0.4.1: {}
+
+  automation-events@7.1.19:
+    dependencies:
+      '@babel/runtime': 7.29.17
       tslib: 2.9.1
 
   baseline-browser-mapping@2.11.43: {}
@@ -2041,8 +2047,6 @@ snapshots:
       semver: 7.8.6
     optionalDependencies:
       webpack: 5.113.0(postcss@8.5.34)(webpack-cli@7.3.3)
-
-  daccord@1.1.0: {}
 
   debug@2.6.9(supports-color@8.1.1):
     dependencies:
@@ -2213,11 +2217,6 @@ snapshots:
     dependencies:
       function-bind: 1.1.2
 
-  helmholtz@2.0.2:
-    dependencies:
-      accidental-value: 1.0.0
-      notecoord: 1.1.0
-
   http-errors@1.8.1:
     dependencies:
       depd: 1.1.2
@@ -2261,8 +2260,6 @@ snapshots:
   inherits@2.0.4: {}
 
   interpret@3.1.1: {}
-
-  interval-coords@1.1.1: {}
 
   interval-tree-1d@1.0.3:
     dependencies:
@@ -2312,7 +2309,7 @@ snapshots:
 
   jquery-mousewheel@3.1.13: {}
 
-  jquery@3.5.1: {}
+  jquery@3.6.0: {}
 
   jsmidgen@0.1.5: {}
 
@@ -2406,8 +2403,6 @@ snapshots:
     optional: true
 
   node-releases@2.0.67: {}
-
-  notecoord@1.1.0: {}
 
   object-inspect@1.14.0: {}
 
@@ -2559,11 +2554,6 @@ snapshots:
     optionalDependencies:
       webpack: 5.113.0(postcss@8.5.34)(webpack-cli@7.3.3)
 
-  scientific-notation@1.0.2:
-    dependencies:
-      accidental-value: 1.0.0
-      notecoord: 1.1.0
-
   selfsigned@5.5.0:
     dependencies:
       '@peculiar/x509': 1.14.3
@@ -2653,6 +2643,12 @@ snapshots:
 
   source-map@0.6.1: {}
 
+  standardized-audio-context@25.3.77:
+    dependencies:
+      '@babel/runtime': 7.29.17
+      automation-events: 7.1.19
+      tslib: 2.9.1
+
   startaudiocontext@1.2.1: {}
 
   statuses@1.5.0: {}
@@ -2668,13 +2664,6 @@ snapshots:
       has-flag: 4.0.0
 
   tapable@2.3.6: {}
-
-  teoria@1.12.0:
-    dependencies:
-      daccord: 1.1.0
-      helmholtz: 2.0.2
-      interval-coords: 1.1.1
-      scientific-notation: 1.0.2
 
   terser@5.51.4:
     dependencies:
@@ -2699,6 +2688,11 @@ snapshots:
       is-number: 7.0.0
 
   toidentifier@1.0.1: {}
+
+  tone@14.7.58:
+    dependencies:
+      standardized-audio-context: 25.3.77
+      tslib: 2.9.1
 
   tree-dump@1.1.0(tslib@2.9.1):
     dependencies:

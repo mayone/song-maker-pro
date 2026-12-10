@@ -19,13 +19,14 @@
     "webpack-dev-server": "^6.2.1"
   },
   "dependencies": {
+    "audio-recorder-polyfill": "0.4.1",
     "binary-search-bounds": "^2.0.3",
     "domready": "^1.0.8",
     "interval-tree-1d": "^1.0.3",
-    "jquery": "^3.5.1",
+    "jquery": "3.6.0",
     "jquery-mousewheel": "^3.1.13",
     "midiconvert": "^0.4.2",
     "startaudiocontext": "^1.1.0",
-    "teoria": "^1.11.0"
+    "tone": "14.7.58"
   }
 }

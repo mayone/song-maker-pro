@@ -14,7 +14,9 @@
  * limitations under the License.
  */
 
-define(["Tone/core/Transport"], function (Transport) {
+define(["tone"], function (Tone) {
+
+    const Transport = Tone.Transport;
 
 	var OrientationListener = function(callback){
 
