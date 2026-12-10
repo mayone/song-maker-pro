@@ -14,8 +14,10 @@
  * limitations under the License.
  */
 
-define(["./Score", "Tone/core/Transport", "style/roll.scss", "./Scroll"], 
-function (Score, Transport, rollStyle, Scroll) {
+define(["./Score", "tone", "../../style/roll.scss", "./Scroll"],
+function (Score, Tone, rollStyle, Scroll) {
+
+    const Transport = Tone.Transport;
 
 	/**
 	 *  the amount of time that notes are processed ahead of time.

@@ -14,8 +14,9 @@
  * limitations under the License.
  */
 
-define(["Tone/core/Transport", "data/Colors"], function (Transport, Colors){
-
+define(["tone", "../data/Colors"], function (Tone, Colors){
+    const Transport = Tone.Transport;
+    const Time = Tone.Time;
 	/**
 	 *  Notes manage both the visual element and trigger the synth
 	 */
@@ -24,9 +25,11 @@ define(["Tone/core/Transport", "data/Colors"], function (Transport, Colors){
 		/**
 		 *  Note stats
 		 */
-		this.noteOn = Transport.toSeconds(noteDescription.time);
-		this.duration = Transport.toSeconds(noteDescription.duration);
-		this.noteOff = this.noteOn + this.duration;
+        // Note from jason@useallfive: we added this * 4 multiplier
+        // It's a discrepancy from the alpha version of tonejs and the prod 2020 version.
+        this.noteOn = Tone.Time(noteDescription.time).toSeconds() * 4;
+		this.duration = Tone.Time(noteDescription.duration).toSeconds() * 4;
+        this.noteOff = this.noteOn + this.duration;
 
 		//parse the name from the octave, and add it as a class
 		var noteName = noteDescription.note.match(/^([a-g]{1}[b|#]{0,1})[0-9]+$/i)[1];

@@ -14,7 +14,9 @@
  * limitations under the License.
  */
 
-define(["Tone/source/MultiPlayer", "./Notes", "Tone/core/Master", "Tone/core/Buffer"], function (MultiPlayer, Notes, Master, Buffer) {
+define(["tone", "./Notes"], function (Tone, Notes) {
+    const MultiPlayer = Tone.Players;
+    const Buffer = Tone.Buffer;
 
 	/**
 	 * A sample player
@@ -29,7 +31,7 @@ define(["Tone/source/MultiPlayer", "./Notes", "Tone/core/Master", "Tone/core/Buf
 		 * @type {Tone.MultiPlayer}
 		 * @private
 		 */
-		this._multiPlayer = new MultiPlayer().toMaster();
+		//this._multiPlayer = new MultiPlayer().toDestination();
 
 		/**
 		 * the instrument folder
@@ -93,7 +95,7 @@ define(["Tone/source/MultiPlayer", "./Notes", "Tone/core/Master", "Tone/core/Buf
 		 * if all the samples are loaded
 		 * @type {Boolean}
 		 */
-		this.loaded = false;
+		this.loaded = true;
 
 		//callback when loaded
 		this.onload = function(){};
@@ -104,44 +106,27 @@ define(["Tone/source/MultiPlayer", "./Notes", "Tone/core/Master", "Tone/core/Buf
 	 */
 	Player.prototype.load = function(){
 		//get all the samples between lowest and highest notes
-		var allNotes = Notes.getNotes(this._lowestNote, this._highestNote);
-
-		//get the samples to load
-		for (var i = 0; i < allNotes.length; i+=this._stepSize * 2 + 1){
-			var end = Math.max(this._stepSize * 2 + 1, allNotes.length);
-			var bufferPitch = allNotes[i + this._stepSize];
-			if (typeof bufferPitch !== "undefined"){
-				//create the buffer
-				this._loadCount+=1;
-				var buff = new Buffer(this._instrumentFolder + "/" + bufferPitch + ".mp3", this._loadedBuffer.bind(this));
-				// this._buffers[bufferPitch] = buff;
-				this._multiPlayer.addBuffer(bufferPitch, buff);
-				for (var j = i; j < end; j++){
-					var note = allNotes[j];
-					this._notes[note] = {
-						"interval" : (j - i - this._stepSize),
-						"buffer" : bufferPitch,
-					};
-					//and the respelling if it exists
-					var respelling = Notes.getRespelling(note);
-					if (respelling){
-						this._notes[respelling] = this._notes[note];
-					}	
-				}
-			}
-		}
+        const urls = {
+            Bb3: 'Bb3.mp3',
+            Eb3: 'Eb3.mp3',
+            F4: 'F4.mp3',
+            C5: 'C5.mp3',
+        }
+        this._sampler = new Tone.Sampler({
+            urls: urls,
+            baseUrl: this._instrumentFolder + "/",
+        }
+        ).toDestination();
+        
 	};
 
 	/**
-	 * internal callback when a sample is loaded
+	 * internal callback when alls samples are loaded
 	 * @private
 	 */
 	Player.prototype._loadedBuffer = function(){
-		this._loadCount-=1;
-		if (this._loadCount === 0){
-			this.loaded = true;
-			this.onload();
-		}
+        this.loaded = true;
+        this.onload();
 	};
 
 	/**
@@ -150,14 +135,9 @@ define(["Tone/source/MultiPlayer", "./Notes", "Tone/core/Master", "Tone/core/Buf
 	 * @param  {Number} duration The held duration in seconds
 	 * @param  {Number} time     When the note should trigger
 	 */
-	Player.prototype.triggerAttackRelease = function(note, duration, time, velocity){
-		var description = this._notes[note];
-		this._multiPlayer.start(description.buffer, time, {
-			playbackRate : this._multiPlayer.intervalToFrequencyRatio(description.interval),
-			release : this._releaseTime,
-			duration : duration,
-			gain : velocity
-		});
+	Player.prototype.triggerAttackRelease = function(note, duration, time){
+        //var description = this._notes[note];
+        this._sampler.triggerAttackRelease([note], 0.5);
 	};
 
 	/**
@@ -199,15 +179,14 @@ define(["Tone/source/MultiPlayer", "./Notes", "Tone/core/Master", "Tone/core/Buf
 	 */
 	Player.prototype.triggerRelease = function(note, time){
 		var description = this._notes[note];
-		console.log(description);
-		this._multiPlayer.stop(description.buffer, time);
+		this._sampler.stop(description.buffer, time);
 	};
 
 	/**
 	 * Release all of the notes currently playing.
 	 */
 	Player.prototype.releaseAll = function(){
-		this._multiPlayer.stopAll();
+		this._sampler.stopAll();
 		/*var now = toneInstance.now();
 		var newOutput = toneInstance.context.createGain();
 		newOutput.connect(toneInstance.context.destination);

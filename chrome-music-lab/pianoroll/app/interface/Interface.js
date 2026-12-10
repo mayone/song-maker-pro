@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-define(["style/interface.scss", "./SoundSelection", "./PlayButton", "mic/Microphone"], 
+define(["../../style/interface.scss", "./SoundSelection", "./PlayButton", "mic/Microphone"], 
 function (interfaceStyle, SoundSelection, PlayButton, Microphone) {
 
 	var Interface = function(container){
@@ -31,7 +31,7 @@ function (interfaceStyle, SoundSelection, PlayButton, Microphone) {
 
 		this._microphone.onstart = this._startRec.bind(this);
 		this._microphone.onstop = this._stopRec.bind(this);
-		this._microphone.oncancel = this._recCanceled.bind(this);
+        this._microphone.oncancel = this._recCanceled.bind(this);
 
 		this._onRec = function(){};
 	};

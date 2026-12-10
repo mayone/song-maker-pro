@@ -14,8 +14,9 @@
  * limitations under the License.
  */
 
-define(["style/interface.scss", "data/Scores", "Tone/core/Transport", "interface/Loader"],
-	function (interfaceStyle, Scores, Transport, Loader) {
+define(["../../style/interface.scss", "data/Scores", "tone", "interface/Loader"],
+	function (interfaceStyle, Scores, Tone, Loader) {
+    const Transport = Tone.Transport;
 
 		var PlayButton = function (container) {
 

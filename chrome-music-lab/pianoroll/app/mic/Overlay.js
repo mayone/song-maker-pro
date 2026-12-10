@@ -14,21 +14,29 @@
  * limitations under the License.
  */
 
-define(["mic.scss", "./Recorder", "./Waveform", "Tone/instrument/SimpleSynth"], 
-	function (micStyle, Recorder, Waveform, SimpleSynth) {
+
+function map_range(value, low1, high1, low2, high2) {
+    return low2 + (high2 - low2) * (value - low1) / (high1 - low1);
+}
+
+define(["../../style/mic.scss", "./Waveform", "tone"],
+	function (micStyle, Waveform, Tone) {
+        //const SimpleSynth = Tone.PolySynth;
 
 	var MicOverlay = function(container, meterButton){
 
 		this._element = document.createElement("DIV");
 		this._element.id = "MicOverlay";
-		container.appendChild(this._element);
+        container.appendChild(this._element);
+        this._element.style.pointerEvents = 'none';
 
 		this._closeButton = document.createElement("DIV");
 		this._closeButton.id = "Cancel";
 		this._closeButton.classList.add("Button");
 		this._closeButton.classList.add("icon-svg_close-button");
+		this._element.style.pointerEvents = 'auto';
 		this._element.appendChild(this._closeButton);
-		this._closeButton.addEventListener("click", this.cancel.bind(this));
+        this._closeButton.addEventListener("click", this.cancel.bind(this));
 
 		/**
 		 *  if the thing is recording now
@@ -44,14 +52,19 @@ define(["mic.scss", "./Recorder", "./Waveform", "Tone/instrument/SimpleSynth"],
 		/**
 		 *  the buffer recorder
 		 */
-		this._recorder = new Recorder();
-		this._recorder.onended = this.close.bind(this);
+		this._recorder = new Tone.Recorder();
+        //this._recorder.onended = this.close.bind(this);
+        
+        this._meter = new Tone.Meter();
+        this._fft = new Tone.FFT();
+        this._isCancelled = false;
+
 
 		/**
 		 *  The waveform drawer
 		 *  @type  {Waveform}
 		 */
-		this._waveform = new Waveform(this._element, this._recorder.audioBuffer);
+		this._waveform = new Waveform(this._element);
 
 
 		/**
@@ -73,7 +86,9 @@ define(["mic.scss", "./Recorder", "./Waveform", "Tone/instrument/SimpleSynth"],
 		/**
 		 *  the animation frame id;
 		 */
-		this._animationFrame = -1;
+        this._animationFrame = -1;
+        
+        this.meterArray = []
 
 		/**
 		 *  the duration of the sample
@@ -98,36 +113,51 @@ define(["mic.scss", "./Recorder", "./Waveform", "Tone/instrument/SimpleSynth"],
 		/**
 		 *  metronome tick sound
 		 */
-		this._countDownSynth = new SimpleSynth().toMaster().set("envelope.release", 0.1);
+		this._countDownSynth = new Tone.Synth().toDestination().set("envelope.release", 0.1);
 
 	};
 
 	MicOverlay.prototype.activateMicrophone = function() {
 		//start the microphone
-		this._recorder.activate();
+        //this._recorder.activate();
 	};
 
 	MicOverlay.prototype.open = function() {
+        this._isCancelled = false;
 		//start the microphone
 		this._waveform.clear();
-		this._element.classList.add("Visible");
-		this._recorder.open(function(){
-			this.meter();
+        this._element.classList.add("Visible");
+        this._mic = new Tone.UserMedia().connect(this._recorder);
+        this._mic.open().then(() => {
+            this.meter();
 			this._countDownNumber = 0;
 			this.countDown();
-		}.bind(this), function(){
-			this.close();
-			this.ondenied();
-		}.bind(this));
+
+        }).catch(e => {
+            // promise is rejected when the user doesn't have or allow mic access
+            this.close();
+            var samplerBtn = document.getElementById('Sampler');
+            samplerBtn.classList.remove('Active');
+            samplerBtn.style.opacity = 0.5;
+            samplerBtn.style.pointerEvents = 'none';
+        });
+
+
+
+		// this._recorder.open(function(){
+		// }.bind(this), function(){
+		// 	this.close();
+		// 	this.ondenied();
+		// }.bind(this));
 	};
 
 	MicOverlay.prototype.countDown = function(){
 		if (this._countDownNumber === 0){
 			this._countDownSynth.triggerAttackRelease("C5", 0.05);
-			this._countDownSynth.triggerAttackRelease("C6", 0.125, "+0.125");
-			this._countDownTimeout = setTimeout(this.start.bind(this), 500);
+			//this._countDownSynth.triggerAttackRelease("C6", 0.125, "+0.125");
+			this._countDownTimeout = setTimeout(this.start.bind(this), 1000);
 		} 
-		this._countDownNumber--;
+        this._countDownNumber--;
 	};
 
 	MicOverlay.prototype.close = function() {
@@ -135,48 +165,90 @@ define(["mic.scss", "./Recorder", "./Waveform", "Tone/instrument/SimpleSynth"],
 		this._element.classList.remove("Visible");
 		cancelAnimationFrame(this._animationFrame);
 		clearTimeout(this._countDownTimeout);
-		this._waveform.clear();
+        this._waveform.clear();
 		this.onclose();
 	};
 
 	MicOverlay.prototype.cancel = function() {
-		this.stop();
-		this._element.classList.remove("Visible");
+        this.stop();
+        this._element.classList.remove("Visible");
+        this._isCancelled = true;
 		cancelAnimationFrame(this._animationFrame);
 		clearTimeout(this._countDownTimeout);
 		this._waveform.clear();
 		this.oncancel();
-	};
-
+    };
+    
+    
 	MicOverlay.prototype.meter = function() {
 		this._animationFrame = requestAnimationFrame(this.meter.bind(this));
-		var meterVal = this._recorder.meter;
-		var transformString = "scale("+(1 + meterVal * 2).toString()+")";
+        var meterVal = this._meter.getValue();
+        let scale = map_range(meterVal, -40, 0, 1, 3)
+        if (scale < 1) {
+            scale = 1;
+        }
+        if (scale > 3) {
+            scale = 3;
+        }
+		var transformString = "scale("+(scale).toString()+")";
 		this._meterButton.style.transform = transformString;
-		this._meterButton.style.webkitTransform = transformString;
+        this._meterButton.style.webkitTransform = transformString;
+        
 		if (this.isRecording){
-			this._waveform.draw(this._recorder.bufferArray, this._recorder.head);
+            
+            if (isFinite(meterVal)) {
+                if (this.firstStarted) {
+                    this.firstStarted = false;
+                    this.startTime = new Date().getTime();
+                }
+                this.meterArray.push(meterVal)
+                const currentTime = new Date().getTime() - this.startTime;
+			    this._waveform.draw(this.meterArray, (currentTime / 1000) / 5);
+            }
 		}
 	};
 
 	MicOverlay.prototype.start = function() {
-		this.isRecording = true;
-		this._recorder.start(function(){
-			this._waveform.start();
-		}.bind(this));
+        this.isRecording = true;
+        this.firstStarted = true;
+        this._isCancelled = false;
+		// this._recorder.start(function(){
+		// 	this._waveform.start();
+        // }.bind(this));
+        this._recorder.start();
+        this._mic.connect(this._meter);
+        this._mic.connect(this._fft);
+        this.meter();
 	};
 
-	MicOverlay.prototype.stop = function() {
+	MicOverlay.prototype.stop = async function() {
 		this.isRecording = false;
 		// this.recordButton.classList.remove("Active");
-		this._recorder.stop();
-		//get the duration
+		//this._recorder.stop();
+        //get the duration
 		this.duration = this._recorder.duration;
-		this.onset = this._recorder.onset;
+        this.onset = this._recorder.onset;
+        const recording = await this._recorder.stop();
+        let fileReader = new FileReader();
+        const audioContext = new AudioContext();
+        fileReader.onloadend = () => {
+            const arrayBuffer = fileReader.result
+            // Convert array buffer into audio buffer
+            audioContext.decodeAudioData(arrayBuffer, (audioBuffer) => {
+                this.buffer = audioBuffer;
+                // const player = new Tone.Player(audioBuffer).toDestination();
+                // player.start(0)
+                this.onclose();
+            })
+        }
+        if (this._isCancelled) {
+            return;
+        }
+        fileReader.readAsArrayBuffer(recording);
 	};
 
 	MicOverlay.prototype.closeMic = function() {
-		this._recorder.close();
+		//this._recorder.close();
 	};
 
 	return MicOverlay;

@@ -14,12 +14,13 @@
  * limitations under the License.
  */
 
-define(["Tone/core/Tone", "Tone/source/Oscillator", "Tone/instrument/PolySynth", "Tone/instrument/SimpleSynth"], 
-function (Tone, Oscillator, PolySynth, SimpleSynth) {
-
+define(["tone"],
+function (Tone) {
+    const PolySynth = Tone.PolySynth;
+    const SimpleSynth = Tone.SimpleSynth;
 	var Synth = function(){
 
-		this.synth = new PolySynth(8, SimpleSynth).set({
+		this.synth = new PolySynth(SimpleSynth).set({
 			"volume" : -8,
 			"oscillator" : {
 				"type" : "sine6"
