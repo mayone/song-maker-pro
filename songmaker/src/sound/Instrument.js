@@ -1,6 +1,9 @@
 import * as Tone from 'tone'
-import { Sampler, Frequency, Players, ToneAudioBuffers, ToneAudioBuffer } from 'tone'
+import { Sampler, Frequency, Players, ToneAudioBuffers, ToneAudioBuffer, dbToGain } from 'tone'
 import { TONAL_URLS, PERCUSSION_URLS, cachedBuffers } from 'data/SoundPalettes'
+
+// A quiet percussion preview plays 18 dB below a normal hit
+const SOFTEN_VELOCITY = dbToGain(-18)
 
 let cachedToneAudioBuffers = {}
 let cachedSamplers = {}
@@ -11,7 +14,9 @@ export class Instrument {
         this.options = options
         this.isPercussion = isPercussion
         this.samplerArray = {}
-        this.defaultVolume = ignoreEvents ? -11 : -6
+        // The WAV export (ignoreEvents) uses the playback level. The output
+        // limiter keeps both below full scale.
+        this.defaultVolume = -6
         this.onload = onload
         this.ignoreEvents = ignoreEvents
         this.currentInstrument = null
@@ -63,14 +68,12 @@ export class Instrument {
     keyDown(note, time = Tone.now(), velocity = 1) {
         if (this.sampler) {
             if (this.isPercussion) {
-                if (velocity === 'soften') {
-                    this.sampler.volume.value = -24
-                } else {
-                    this.sampler.volume.value = this.defaultVolume
-                }
+                // Set the level of this hit only. The sampler volume would also
+                // change the drums that already play.
+                const hitVelocity = velocity === 'soften' ? SOFTEN_VELOCITY : 1
                 try {
                     let midi = Frequency(note, 'midi').toNote()
-                    this.sampler.triggerAttack(midi, time)
+                    this.sampler.triggerAttack(midi, time, hitVelocity)
                 } catch (e) {
                     console.log(e)
                 }

@@ -86,7 +86,9 @@ export class SoundTrack {
         this.track.forEach(e => this.addNote(e))
     }
 
-    playNote(note, duration = Time('4n') / this.options.subdivision, time = Tone.now(), velocity = 1) {
+    // A preview passes no time and starts now. Tone.now() would add the 0.1 s
+    // lookAhead, which only the scheduled playback needs.
+    playNote(note, duration = Time('4n') / this.options.subdivision, time = Tone.immediate(), velocity = 1) {
         //console.log(note, time, this.part)
         this.instrument.keyDown(note, time, velocity)
         this.instrument.keyUp(note, time + duration)
