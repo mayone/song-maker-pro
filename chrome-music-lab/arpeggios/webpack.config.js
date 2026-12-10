@@ -68,6 +68,14 @@ module.exports = {
 				// Inline the images as data URLs, like url-loader did
 				test: /\.(png|gif)$/,
 				type: "asset/inline",
+			},
+			{
+				// The icon font that style/icons.scss loads
+				test: /\.(eot|ttf|woff)$/,
+				type: "asset/resource",
+				generator: {
+					filename: "fonts/[name][ext]",
+				},
 			}
 		]
 	}
