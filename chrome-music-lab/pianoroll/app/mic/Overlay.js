@@ -123,17 +123,30 @@ define(["../../style/mic.scss", "./Waveform", "tone"],
 	};
 
 	MicOverlay.prototype.open = function() {
+        // A second click while the browser asks for the mic or the countdown runs
+        // would open another stream and start the recorder twice
+        if (this._mic) {
+            return;
+        }
         this._isCancelled = false;
 		//start the microphone
 		this._waveform.clear();
         this._element.classList.add("Visible");
-        this._mic = new Tone.UserMedia().connect(this._recorder);
-        this._mic.open().then(() => {
+        var mic = this._mic = new Tone.UserMedia().connect(this._recorder);
+        mic.open().then(() => {
+            // The overlay was cancelled while the browser asked for the mic
+            if (this._mic !== mic) {
+                mic.close();
+                return;
+            }
             this.meter();
 			this._countDownNumber = 0;
 			this.countDown();
 
         }).catch(e => {
+            if (this._mic !== mic) {
+                return;
+            }
             // promise is rejected when the user doesn't have or allow mic access.
             // Cancel, not close: oncancel switches back to the previous sound, and
             // close would keep the sampler, which has no recording to play
@@ -233,9 +246,11 @@ define(["../../style/mic.scss", "./Waveform", "tone"],
         // The recorder never started when the mic was blocked or the countdown
         // was cancelled, and Tone.Recorder.stop() would reject
         if (this._recorder.state !== "started") {
+            this.closeMic();
             return;
         }
         const recording = await this._recorder.stop();
+        this.closeMic();
         let fileReader = new FileReader();
         const audioContext = new AudioContext();
         fileReader.onloadend = () => {
@@ -255,7 +270,12 @@ define(["../../style/mic.scss", "./Waveform", "tone"],
 	};
 
 	MicOverlay.prototype.closeMic = function() {
-		//this._recorder.close();
+		// Stop the mic tracks and disconnect them from the recorder, so the
+		// browser's mic indicator turns off and the next recording has 1 stream
+		if (this._mic) {
+			this._mic.dispose();
+			this._mic = null;
+		}
 	};
 
 	return MicOverlay;
