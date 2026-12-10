@@ -12,20 +12,20 @@ importers:
         specifier: ^1.0.8
         version: 1.0.8
       jquery:
-        specifier: ^3.5.1
-        version: 3.8.0
+        specifier: ^4.1.0
+        version: 4.1.0
       jquery-knob:
         specifier: ^1.2.11
         version: 1.2.11
       slick-carousel:
-        specifier: ^1.5.8
-        version: 1.8.1(jquery@3.8.0)
+        specifier: ^2.0.0
+        version: 2.0.0(jquery@4.1.0)
       startaudiocontext:
         specifier: ^1.1.0
         version: 1.2.1
       teoria:
-        specifier: ^1.12.0
-        version: 1.12.0
+        specifier: ^2.5.0
+        version: 2.5.0
       tinycolor2:
         specifier: ^1.3.0
         version: 1.6.0
@@ -863,8 +863,8 @@ packages:
   jquery-knob@1.2.11:
     resolution: {integrity: sha512-gyeWDmtr2x8XJLSNS2JGNYDUNmfmMrwmFcGPDJ074jnPPvMYf3PJFud4/6AubCT8ahOY7UL4YvALtSwCrxtBBQ==}
 
-  jquery@3.8.0:
-    resolution: {integrity: sha512-AOYt0viqPysMUTq45O8gF9DuOnBT3Il/8WtM/TT8z/2QeGsZ70ImwSJtNFxznn2R71v8yIgaEunOGo82OY/f0g==}
+  jquery@4.1.0:
+    resolution: {integrity: sha512-tnN2N83S+xD3yhmdBP4nnJ1XOO0Fl586rG23FA5h/JAe8XN3W9a1zGwDMltBptn+UpcqEKicnO61+jQ0EiF2fw==}
 
   json-schema-traverse@1.0.0:
     resolution: {integrity: sha512-NM8/P9n3XjXhIZn1lLhkFaACTOURQXjWhV4BA/RnOv8xvgqtqpAX9IO4mRQxSx1Rlo4tqzeqb0sOlruaOy3dug==}
@@ -1042,6 +1042,9 @@ packages:
   picomatch@4.0.7:
     resolution: {integrity: sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==}
     engines: {node: '>=12'}
+
+  pitch-fq@1.0.0:
+    resolution: {integrity: sha512-a2C3vxij0lxkY3yn7w0MmTiPdIgBuwv5kZPngIZJ2lOz7VGgNL/60liG88XHP3oX906QRGEpGkZCOEfm1OUc+g==}
 
   pkijs@3.4.3:
     resolution: {integrity: sha512-V9kOzaItwDgqlryhXysQsAXUEKi5O7kqWUaP3dXI7MLvkPqWWMb4wVb1QAtmEDCKI+XIAINsZoNKMFF7sZb1eg==}
@@ -1222,8 +1225,8 @@ packages:
     resolution: {integrity: sha512-6x6dK6zJdpTzF4sQeNYxwtvBzf6Eg4GtlesS94HOvTudUeyK2WXAaIfmDgsyslYrRBeFIlsi54AYsFGUuhmvrQ==}
     engines: {node: '>= 0.4'}
 
-  slick-carousel@1.8.1:
-    resolution: {integrity: sha512-XB9Ftrf2EEKfzoQXt3Nitrt/IPbT+f1fgqBdoxO3W/+JYvtEOW6EgxnWfr9GH6nmULv7Y2tPmEX3koxThVmebA==}
+  slick-carousel@2.0.0:
+    resolution: {integrity: sha512-GdU9wJUPtYyJij6PTAGhqTu2Dd0FwauvqqYTCUSzfzZg+uhvwJkue6bT1fVQUzAjAid/bXAaZvlcung4cQpuLg==}
     peerDependencies:
       jquery: '>=1.8.0'
 
@@ -1263,8 +1266,8 @@ packages:
     resolution: {integrity: sha512-PLvwBVHOkT+I3o03s88ZTNf9xid1+7kS5qGKxIXUsC8iEfpmvRYCzptLiajDcpbS8tVmMUlAFQk9NdgF1UUQWA==}
     engines: {node: '>=6'}
 
-  teoria@1.12.0:
-    resolution: {integrity: sha512-eYuQV8I3gz4Tg/1KmeLClWvXKpnElIT7psION047O4giDgZ2uQxBSAhxSfLCV4gOFP2n3k+GVRzJZ6xw5Kr9wA==}
+  teoria@2.5.0:
+    resolution: {integrity: sha512-LdnDG2PKkYAdBWGBgqZS3POuwq3Kzwj4PBR4PzEsEQ8T/tGqwEoa++SLDxSx7mvsfYA2VirfJWSXhMcpuhquaQ==}
 
   terser@5.51.4:
     resolution: {integrity: sha512-VPi1CkDvCWLGUVIToctNBG+NdHbSXwOPjHJnQ3pdB0XknaldnI76wSkAFOGxV2ZdkzOP5d6gpQ5c58XvDghRvw==}
@@ -2290,7 +2293,7 @@ snapshots:
 
   jquery-knob@1.2.11: {}
 
-  jquery@3.8.0: {}
+  jquery@4.1.0: {}
 
   json-schema-traverse@1.0.0: {}
 
@@ -2410,6 +2413,8 @@ snapshots:
   picomatch@2.3.2: {}
 
   picomatch@4.0.7: {}
+
+  pitch-fq@1.0.0: {}
 
   pkijs@3.4.3:
     dependencies:
@@ -2611,9 +2616,9 @@ snapshots:
       side-channel-map: 1.0.1
       side-channel-weakmap: 1.0.2
 
-  slick-carousel@1.8.1(jquery@3.8.0):
+  slick-carousel@2.0.0(jquery@4.1.0):
     dependencies:
-      jquery: 3.8.0
+      jquery: 4.1.0
 
   source-map-js@1.3.0: {}
 
@@ -2640,11 +2645,12 @@ snapshots:
 
   tapable@2.3.6: {}
 
-  teoria@1.12.0:
+  teoria@2.5.0:
     dependencies:
       daccord: 1.1.0
       helmholtz: 2.0.2
       interval-coords: 1.1.1
+      pitch-fq: 1.0.0
       scientific-notation: 1.0.2
 
   terser@5.51.4:
