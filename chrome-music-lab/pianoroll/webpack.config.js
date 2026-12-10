@@ -29,6 +29,24 @@ module.exports = {
 		chunkFilename: "./build/[id].js",
 		sourceMapFilename: "[file].map",
 	},
+	devServer: {
+		static: {
+			directory: path.join(__dirname, '/'),
+			// Skip node_modules and dist: a watcher for each installed file makes the
+			// server take tens of seconds to stop and crashes it under a low watcher
+			// limit, and a build into dist/ would reload the page
+			watch: {
+				ignored: (filePath) => /^(node_modules|dist)([\\/]|$)/.test(path.relative(__dirname, filePath)),
+			},
+		},
+		// index.html loads ./dist/build/PianoRoll.js, so serve the in-memory bundle
+		// there instead of the files that an earlier build left in dist/
+		devMiddleware: {
+			publicPath: "/dist/",
+		},
+		compress: true,
+		port: 9000,
+	},
 	resolve: {
 		// root: __dirname,
 		alias: {
@@ -55,14 +73,6 @@ module.exports = {
 					// Compiles Sass to CSS
 					"sass-loader",
 				],
-			},
-			{
-				test: /\.(png|gif)$/,
-				use: "url-loader",
-			},
-			{
-				test: /\.(ttf|eot|svg|woff(2)?)(\?[a-z0-9]+)?$/,
-				use: "file-loader?name=images/font/[hash].[ext]"
 			}
 		]
 	}
