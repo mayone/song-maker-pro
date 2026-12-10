@@ -20,6 +20,10 @@ const webpack = require('webpack');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const CopyPlugin = require("copy-webpack-plugin");
 
+// The browser sends this server the cookies of every app on localhost, because
+// cookies do not depend on the port. Do not forward them to the live site.
+const removeCookies = (proxyReq) => proxyReq.removeHeader('cookie')
+
 
 module.exports = {
     // mode: 'development',
@@ -56,12 +60,14 @@ module.exports = {
             {
                 context: ['/Song-Maker/save', '/Song-Maker/data'],
                 target: 'https://musiclab.chromeexperiments.com',
-                changeOrigin: true
+                changeOrigin: true,
+                on: { proxyReq: removeCookies }
             },
             {
                 context: ['/song-maker-midifiles-prod'],
                 target: 'https://storage.googleapis.com',
-                changeOrigin: true
+                changeOrigin: true,
+                on: { proxyReq: removeCookies }
             }
         ]
     },
