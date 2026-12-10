@@ -4,6 +4,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  tone@15.1.22: 7ff2a534c2055a28ff87d1cf4e35ed066a7e6afb3abd983546812c206fc031b0
+
 importers:
 
   .:
@@ -31,7 +34,7 @@ importers:
         version: 1.6.0
       tone:
         specifier: ^15.1.22
-        version: 15.1.22
+        version: 15.1.22(patch_hash=7ff2a534c2055a28ff87d1cf4e35ed066a7e6afb3abd983546812c206fc031b0)
       webmidi:
         specifier: ^3.3.1
         version: 3.3.1
@@ -3065,7 +3068,7 @@ snapshots:
 
   toidentifier@1.0.1: {}
 
-  tone@15.1.22:
+  tone@15.1.22(patch_hash=7ff2a534c2055a28ff87d1cf4e35ed066a7e6afb3abd983546812c206fc031b0):
     dependencies:
       standardized-audio-context: 25.3.77
       tslib: 2.9.1

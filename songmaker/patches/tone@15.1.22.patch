@@ -1,0 +1,13 @@
+diff --git a/build/esm/core/type/Time.js b/build/esm/core/type/Time.js
+index cfc1c2e0c33d227a04c264c4101ff4452ac4010e..8d34ca5d6f42a1141cacdf106ff543a77806fb93 100644
+--- a/build/esm/core/type/Time.js
++++ b/build/esm/core/type/Time.js
+@@ -109,7 +109,7 @@ export class TimeClass extends TimeBaseClass {
+     toTicks() {
+         const quarterTime = this._beatsToUnits(1);
+         const quarters = this.valueOf() / quarterTime;
+-        return quarters * this._getPPQ();
++        return Math.round(quarters * this._getPPQ());
+     }
+     /**
+      * Return the time in seconds.
