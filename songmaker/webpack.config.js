@@ -20,6 +20,10 @@ const webpack = require('webpack');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const CopyPlugin = require("copy-webpack-plugin");
 
+// The browser sends this server the cookies of every app on localhost, because
+// cookies do not depend on the port. Do not forward them to the live site.
+const removeCookies = (proxyReq) => proxyReq.removeHeader('cookie')
+
 
 module.exports = {
     // mode: 'development',
@@ -46,7 +50,30 @@ module.exports = {
         // Web MIDI access and the MIDI keyboard promise rejects.
         client: {
             overlay: { warnings: false, runtimeErrors: false }
-        }
+        },
+        // /song/<id> and /embed/<id> are app pages
+        historyApiFallback: true,
+        // Save and load songs with the live Song Maker. Its save and data
+        // endpoints send no CORS headers, and its MIDI bucket allows only its
+        // own origin, so the browser must reach them through this server.
+        // A context matches every path that starts with it. The contexts in
+        // front of an id end with "/". Otherwise a path such as
+        // /song-maker-midifiles-prodx/x.html goes to another bucket, which
+        // anyone can create, and its HTML runs on this origin.
+        proxy: [
+            {
+                context: ['/Song-Maker/save', '/Song-Maker/data/'],
+                target: 'https://musiclab.chromeexperiments.com',
+                changeOrigin: true,
+                on: { proxyReq: removeCookies }
+            },
+            {
+                context: ['/song-maker-midifiles-prod/'],
+                target: 'https://storage.googleapis.com',
+                changeOrigin: true,
+                on: { proxyReq: removeCookies }
+            }
+        ]
     },
 
     resolve: {
@@ -61,7 +88,10 @@ module.exports = {
         new webpack.ProgressPlugin(),
         new HtmlWebpackPlugin({
             title: 'Song Maker',
-            favicon: 'images/favicon.png'
+            favicon: 'images/favicon.png',
+            // The app loads audio/ and images/ with relative URLs, which must
+            // resolve from the root on /song/<id> pages too
+            base: '/'
         }),
         new CopyPlugin({
             patterns: [
