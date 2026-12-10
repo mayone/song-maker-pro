@@ -53,7 +53,7 @@ module.exports = {
 			midi: path.resolve(__dirname, 'midi/'),
 			style: path.resolve(__dirname, 'style/')
 		},
-		modules: ["node_modules", "style", "app", "third_party", "third_party/Tone.js/"],
+		modules: ["node_modules", "style", "app", "third_party"],
 	},
 	optimization: {
 		minimize: false
