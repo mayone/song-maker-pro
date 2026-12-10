@@ -39,6 +39,7 @@
 }
 
 #share-modal .share-footer {
+  display: flex;
   color: $label-gray;
   font-size: 18px;
   text-transform: uppercase;
@@ -46,14 +47,20 @@
 }
 
 #share-modal .share-footer > div {
-  display: inline-block;
   margin: 0 10px;
   cursor: pointer;
 }
 
 @media (max-width: 767px) {
   #share-modal .share-footer {
-    display: none;
+    flex-direction: column;
+    margin-top: 30px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  #share-modal .share-footer > div {
+    margin: 15px 0;
   }
 }
 
@@ -294,8 +301,4 @@
 
 .open-share.modal.data-loaded #cancel {
   display: block;
-}
-
-body.touch-device #share-modal .share-footer {
-  display: none;
 }

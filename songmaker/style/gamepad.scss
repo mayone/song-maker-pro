@@ -107,3 +107,10 @@
     display: none;
   }
 }
+
+// on some phones the URL bar is visible so hide this button
+@media (max-height: 330px) {
+  #gamepad {
+    display: none;
+  }
+}

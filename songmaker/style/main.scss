@@ -245,12 +245,12 @@ body.embed-only #bottom #bottom-left #play-button {
 }
 
 body.embed-only #bottom #bottom-left #play-button.playing:before {
-  // background-image: url(/images/icon-stop-blue.svg);
+  background-image: url(/images/icon-stop-blue.svg);
 }
 
 body.embed-only #bottom #bottom-left #play-button:before {
   background-color: transparent;
-  // background-image: url(/images/icon-play-blue.svg);
+  background-image: url(/images/icon-play-blue.svg);
   background-size: 21px 21px;
   width: 15px;
   height: 20px;
@@ -284,7 +284,7 @@ body.embed-only #edit-link::before {
   content: '\a';
   position: relative;
   margin-right: 10px;
-  // background-image: url(/images/icon-edit.svg);
+  background-image: url(/images/icon-edit.svg);
   height: 14px;
   width: 14px;
   display: inline-block;

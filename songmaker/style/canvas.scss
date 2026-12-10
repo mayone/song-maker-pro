@@ -36,6 +36,14 @@
   }
 }
 
+// some devices don't hide the Address/URL bar so we need a more compact layout
+@media (max-height: 330px) {
+  #grid-container {
+    height: calc(100% - 140px);
+    top: 60px;
+  }
+}
+
 #instrument-canvas {
   position: absolute;
   top: 0;

@@ -87,11 +87,8 @@ module.exports = {
     plugins: [
         new webpack.ProgressPlugin(),
         new HtmlWebpackPlugin({
-            title: 'Song Maker',
-            favicon: 'images/favicon.png',
-            // The app loads audio/ and images/ with relative URLs, which must
-            // resolve from the root on /song/<id> pages too
-            base: '/'
+            // Sets the base URL and loads the fonts, the title and the icon
+            template: 'index.html'
         }),
         new CopyPlugin({
             patterns: [
@@ -139,6 +136,9 @@ module.exports = {
                 }
             }, {
                 test: /\.html$/,
+                // Only the modal templates. HtmlWebpackPlugin reads index.html
+                // with its own loader, which keeps the URLs in it as they are.
+                include: path.resolve(__dirname, 'src'),
                 loader: 'html-loader'
             }]
     },

@@ -300,6 +300,13 @@
   }
 }
 
+// some devices don't hide the Address/URL bar so we need a more compact layout
+@media (max-height: 330px) {
+  #bottom {
+    height: 80px;
+  }
+}
+
 #bottom-left {
   top: 50%;
   transform: translate(0, -50%);
@@ -744,7 +751,7 @@
 }
 
 #bottom #midi-button.button:before {
-  // background-image: url(/images/icon-keys.svg);
+  background-image: url(/images/icon-keys.svg);
 }
 
 #bottom #midi-button.button.recording {
@@ -753,7 +760,7 @@
 
 #bottom #midi-button.button.recording::before {
   background-color: $red;
-  // background-image: url(/images/icon-keys-white.svg);
+  background-image: url(/images/icon-keys-white.svg);
   border: 1px solid $red;
 }
 
@@ -890,7 +897,7 @@
   font-size: 15px;
   display: block;
   line-height: 25px;
-  margin-right: 10px;
+  margin-left: -10px;
 }
 
 @media (min-width: 768px) and (max-width: 959px) {
