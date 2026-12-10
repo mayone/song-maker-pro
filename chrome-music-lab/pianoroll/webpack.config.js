@@ -29,6 +29,18 @@ module.exports = {
 		chunkFilename: "./build/[id].js",
 		sourceMapFilename: "[file].map",
 	},
+	devServer: {
+		static: {
+			directory: path.join(__dirname, '/'),
+		},
+		// index.html loads ./dist/build/PianoRoll.js, so serve the in-memory bundle
+		// there instead of the files that an earlier build left in dist/
+		devMiddleware: {
+			publicPath: "/dist/",
+		},
+		compress: true,
+		port: 9000,
+	},
 	resolve: {
 		// root: __dirname,
 		alias: {
