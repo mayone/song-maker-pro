@@ -134,8 +134,10 @@ define(["../../style/mic.scss", "./Waveform", "tone"],
 			this.countDown();
 
         }).catch(e => {
-            // promise is rejected when the user doesn't have or allow mic access
-            this.close();
+            // promise is rejected when the user doesn't have or allow mic access.
+            // Cancel, not close: oncancel switches back to the previous sound, and
+            // close would keep the sampler, which has no recording to play
+            this.cancel();
             var samplerBtn = document.getElementById('Sampler');
             samplerBtn.classList.remove('Active');
             samplerBtn.style.opacity = 0.5;
@@ -228,6 +230,11 @@ define(["../../style/mic.scss", "./Waveform", "tone"],
         //get the duration
 		this.duration = this._recorder.duration;
         this.onset = this._recorder.onset;
+        // The recorder never started when the mic was blocked or the countdown
+        // was cancelled, and Tone.Recorder.stop() would reject
+        if (this._recorder.state !== "started") {
+            return;
+        }
         const recording = await this._recorder.stop();
         let fileReader = new FileReader();
         const audioContext = new AudioContext();
