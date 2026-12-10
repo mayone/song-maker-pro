@@ -1,5 +1,5 @@
 import { EventEmitter } from 'events'
-import WebMidi from 'webmidi'
+import { WebMidi } from 'webmidi'
 
 //the midi keyboard
 //emits keyDown event and keyUp events
@@ -14,32 +14,23 @@ export class MidiKeyboard extends EventEmitter {
 
     enable() {
         if (WebMidi.supported && !this.enabled) {
-            return new Promise((done, error) => {
-                WebMidi.enable((err) => {
-                    if (!err) {
-                        this.enabled = true
-                        if (WebMidi.inputs) {
-                            WebMidi.inputs.forEach((input) => this._bindInput(input))
-                        }
+            return WebMidi.enable().then(() => {
+                this.enabled = true
+                WebMidi.inputs.forEach((input) => this._bindInput(input))
 
-                        WebMidi.addListener('connected', (e) => {
-                            if (e.port.type === 'input') {
-                                this._bindInput(e.port)
-                            }
-                        })
+                WebMidi.addListener('connected', (e) => {
+                    if (e.port.type === 'input') {
+                        this._bindInput(e.port)
+                    }
+                })
 
-                        WebMidi.addListener('disconnected', (e) => {
-                            const device = this.getDeviceById(e.port.id)
-                            if (device) {
-                                this.emit('disconnect', device)
-                                device.removeListener('noteon')
-                                device.removeListener('noteoff')
-                                this.removeDevice(e.port.id)
-                            }
-                        })
-                        done()
-                    } else {
-                        error(err)
+                WebMidi.addListener('disconnected', (e) => {
+                    const device = this.getDeviceById(e.port.id)
+                    if (device) {
+                        this.emit('disconnect', device)
+                        device.removeListener('noteon')
+                        device.removeListener('noteoff')
+                        this.removeDevice(e.port.id)
                     }
                 })
             })
@@ -77,19 +68,21 @@ export class MidiKeyboard extends EventEmitter {
                 this.connections.push(device)
                 this.emit('connect', device)
 
-                device.addListener('noteon', this.channel, e => {
+                device.addListener('noteon', e => {
                     //debounce duplicate notes
                     if ((this.currentNotes.has(e.note.number) && e.timestamp - this.currentNotes.get(e.note.number) > 5) || !this.currentNotes.has(e.note.number)) {
                         this.currentNotes.set(e.note.number, e.timestamp)
                         this.emit('keyDown', e.note.number, e.velocity, e.timestamp)
                     }
                 })
-                device.addListener('noteoff', this.channel, e => {
+                device.addListener('noteoff', e => {
                     this.emit('keyUp', e.note.number, e.velocity, e.timestamp)
                 })
-                device.addListener('controlchange', this.channel, e => {
-                    if (e.controller.name === 'holdpedal') {
-                        this.emit('pedal', e.value, e.timestamp)
+                // Controller 64 is the sustain pedal ("damperpedal" in webmidi 3).
+                // rawValue is 0-127, like the value of webmidi 2.
+                device.addListener('controlchange', e => {
+                    if (e.controller.number === 64) {
+                        this.emit('pedal', e.rawValue, e.timestamp)
                     }
                 })
             }

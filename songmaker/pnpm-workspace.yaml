@@ -1,2 +1,7 @@
 allowBuilds:
   '@parcel/watcher': false
+patchedDependencies:
+  # Tone 15 stopped rounding TimeClass.toTicks. Part.remove compares ticks with
+  # ===, and Track.js converts a column to seconds at the current tempo, so a
+  # note deleted after a tempo change kept playing. 14.x rounded.
+  tone@15.1.22: patches/tone@15.1.22.patch
