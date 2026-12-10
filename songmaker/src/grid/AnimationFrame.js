@@ -8,7 +8,10 @@ export const tweens = new Group()
 const callbacks = []
 
 function loop(t) {
-    tweens.update(t)
+    // preserve = false removes each finished tween, as tween.js 18 did. tween.js 25
+    // defaults to true and keeps every tween forever. false also auto-starts a tween
+    // that is in the group but not started; every tween here starts when it joins.
+    tweens.update(t, false)
     requestAnimationFrame(loop)
     callbacks.forEach(cb => cb(t))
 }
