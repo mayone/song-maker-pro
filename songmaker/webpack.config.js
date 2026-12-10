@@ -17,17 +17,7 @@ const webpack = require('webpack');
  *
  */
 
-/*
- * We've enabled TerserPlugin for you! This minifies your app
- * in order to load faster and run less javascript.
- *
- * https://github.com/webpack-contrib/terser-webpack-plugin
- *
- */
-
-const TerserPlugin = require('terser-webpack-plugin');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
-const { CleanWebpackPlugin } = require('clean-webpack-plugin');
 const CopyPlugin = require("copy-webpack-plugin");
 
 
@@ -40,18 +30,23 @@ module.exports = {
         path: path.resolve(__dirname, 'dist'),
         filename: 'build/[name].js',
         publicPath: '/',
+        clean: true,
         // library: "songmaker"
     },
 
     devServer: {
         host: 'localhost',
         port: 9000,
-        contentBase: path.resolve(__dirname, 'dist'),
-        contentBasePublicPath: '/',
-        filename: '[name].js',
-        index: 'index.html',
+        // Every file the app requests is emitted by the compilation
+        static: false,
         headers: { "Access-Control-Allow-Origin": "*" },
-        hot: true
+        hot: true,
+        // Show only compile errors. The warning and runtime error overlays cover
+        // the app and take keyboard focus, for example when the browser denies
+        // Web MIDI access and the MIDI keyboard promise rejects.
+        client: {
+            overlay: { warnings: false, runtimeErrors: false }
+        }
     },
 
     resolve: {
@@ -68,7 +63,6 @@ module.exports = {
             title: 'Song Maker',
             favicon: 'images/favicon.png'
         }),
-        new CleanWebpackPlugin(),
         new CopyPlugin({
             patterns: [
                 { from: "audio", to: "audio" },
@@ -80,10 +74,6 @@ module.exports = {
     module: {
         rules: [
             {
-                test: /\.(js|jsx)$/,
-                include: [],
-                loader: 'babel-loader'
-            }, {
                 test: /\.s[ac]ss$/,
 
                 use: [{
@@ -96,7 +86,10 @@ module.exports = {
                     options: {
                         modules: {
                             // Interoperable CSS
-                            compileType: 'icss'
+                            mode: 'icss',
+                            // src/data/Colors.js reads the :export values from the default export
+                            namedExport: false,
+                            exportLocalsConvention: 'as-is'
                         },
                         sourceMap: true
                     }
@@ -110,32 +103,17 @@ module.exports = {
                 }]
             }, {
                 test: /\.(svg|png)$/,
-                use: [
-                    {
-                        loader: 'file-loader',
-                        options: {
-                            name: '[path][name].[ext]',
-                        }
-                    }
-                ],
+                type: 'asset/resource',
+                generator: {
+                    filename: '[path][name][ext]'
+                }
             }, {
                 test: /\.html$/,
-                use: [
-                    {
-                        loader: 'html-loader',
-                        // options: {
-                        //     attributes: {
-                        //         root: '.'
-                        //     }
-                        // }
-                    }
-                ],
+                loader: 'html-loader'
             }]
     },
 
     optimization: {
-        minimizer: [new TerserPlugin()],
-
         splitChunks: {
             cacheGroups: {
                 vendors: {

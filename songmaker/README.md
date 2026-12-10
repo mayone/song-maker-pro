@@ -1,29 +1,18 @@
 ## Prerequisites
-- Song Maker requires node, npm, yarn and webpack to build
-
-#### Install webpack
-```sh
-npm install -g webpack
-npm install -g webpack-cli
-```
+- Song Maker requires Node.js and pnpm to build (tested with Node.js 26 and pnpm 12)
 
 ---
 
 ## Build
 
 #### Install dependencies
-- `yarn install` to install all the dependencies
+- `pnpm install` to install all the dependencies
 
-#### Build and Run
-- `yarn [dev|build]` to build for development/production
-    - Open `index.html` in browser
-
----
-
-#### Build and Run on Server
-- `yarn start`
+#### Build
+- `pnpm [dev|build]` to build for development/production into `dist/`
+    - The page loads its files from the site root (`/build/main.js`, `/audio/...`), so serve `dist/` from the root of a web server instead of opening `dist/index.html` as a file
 
 ---
 
-## Exception Handling
-- [Installation notes for macOS Catalina (v10.15)](https://github.com/nodejs/node-gyp/blob/master/macOS_Catalina.md)
+#### Run on Dev Server
+- `pnpm start`, then open http://localhost:9000/
