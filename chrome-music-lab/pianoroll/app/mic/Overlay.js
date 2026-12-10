@@ -19,6 +19,18 @@ function map_range(value, low1, high1, low2, high2) {
     return low2 + (high2 - low2) * (value - low1) / (high1 - low1);
 }
 
+// The time in seconds of the first sample louder than 0.01, the same
+// threshold as the onset of the 2016 Recorder.js
+function getOnset(buffer) {
+    var data = buffer.getChannelData(0);
+    for (var i = 0; i < data.length; i++) {
+        if (Math.abs(data[i]) > 0.01) {
+            return i / buffer.sampleRate;
+        }
+    }
+    return 0;
+}
+
 define(["../../style/mic.scss", "./Waveform", "tone"],
 	function (micStyle, Waveform, Tone) {
         //const SimpleSynth = Tone.PolySynth;
@@ -242,7 +254,6 @@ define(["../../style/mic.scss", "./Waveform", "tone"],
 		//this._recorder.stop();
         //get the duration
 		this.duration = this._recorder.duration;
-        this.onset = this._recorder.onset;
         // The recorder never started when the mic was blocked or the countdown
         // was cancelled, and Tone.Recorder.stop() would reject
         if (this._recorder.state !== "started") {
@@ -258,6 +269,7 @@ define(["../../style/mic.scss", "./Waveform", "tone"],
             // Convert array buffer into audio buffer
             audioContext.decodeAudioData(arrayBuffer, (audioBuffer) => {
                 this.buffer = audioBuffer;
+                this.onset = getOnset(audioBuffer);
                 // const player = new Tone.Player(audioBuffer).toDestination();
                 // player.start(0)
                 this.onclose();
