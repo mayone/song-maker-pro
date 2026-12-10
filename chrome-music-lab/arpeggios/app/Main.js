@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-require(["domready", "main.scss", "StartAudioContext", "Tone/core/Tone"], 
+require(["domready", "main.scss", "startaudiocontext", "Tone/core/Tone"], 
 function(domReady, mainStyle, StartAudioContext, Tone){
 
 	function testiOS(){

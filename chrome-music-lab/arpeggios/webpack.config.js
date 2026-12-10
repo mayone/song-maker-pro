@@ -33,6 +33,11 @@ module.exports = {
 		static: {
 			directory: path.join(__dirname, '/'),
 		},
+		// index.html loads ./dist/build/Main.js, so serve the in-memory bundle
+		// there instead of the files that an earlier build left in dist/
+		devMiddleware: {
+			publicPath: "/dist/",
+		},
 		compress: true,
 		port: 9000,
 	},
@@ -60,12 +65,17 @@ module.exports = {
 				],
 			},
 			{
+				// Inline the images as data URLs, like url-loader did
 				test: /\.(png|gif)$/,
-				use: "url-loader",
+				type: "asset/inline",
 			},
 			{
-				test: /\.(ttf|eot|svg|woff(2)?)(\?[a-z0-9]+)?$/,
-				use: "file-loader?name=images/font/[hash].[ext]"
+				// The icon font that style/icons.scss loads
+				test: /\.(eot|ttf|woff)$/,
+				type: "asset/resource",
+				generator: {
+					filename: "fonts/[name][ext]",
+				},
 			}
 		]
 	}

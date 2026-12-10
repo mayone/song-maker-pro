@@ -1,13 +1,15 @@
 # Arpeggios
 
-Arpeggios requires node and npm to build.
+Arpeggios requires Node.js 22.15 or later and pnpm to build (tested with Node.js 26 and pnpm 12).
 
 ## Build
 
-1. `npm install` or `yarn` to install all the dependencies
-2. `npm run build` or `yarn build` to build the production code
+1. `pnpm install` to install all the dependencies
+2. `pnpm build` to build the production code
 
 ## Run
 
-1. `npm start` or `yarn start` to run dev server locally
+1. `pnpm start` to run dev server locally
 2. Go to http://localhost:9000/
+
+To host the production build, serve `index.html`, `dist/` and `audio/` from a web server. A page opened from a `file://` URL can't load the sounds, because Chrome blocks those requests.

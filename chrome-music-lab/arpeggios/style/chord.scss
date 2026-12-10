@@ -1,4 +1,4 @@
-@import "common.scss";
+@use "common" as *;
 
 $WheelSize : 100%;
 $Margin : 10px;
