@@ -11,9 +11,6 @@ importers:
       audio-recorder-polyfill:
         specifier: 0.4.1
         version: 0.4.1
-      binary-search-bounds:
-        specifier: ^2.0.3
-        version: 2.0.4
       domready:
         specifier: ^1.0.8
         version: 1.0.8
@@ -489,9 +486,6 @@ packages:
 
   binary-search-bounds@1.0.0:
     resolution: {integrity: sha512-12a9q1COxVtA+D3g7gb2S0KN0fZZuAaM54Z4ojxnlRXyAxWwrLAwnT+jbFFp01fC8O96zTmFxthQQlG1+pY30A==}
-
-  binary-search-bounds@2.0.4:
-    resolution: {integrity: sha512-2hg5kgdKql5ClF2ErBcSx0U5bnl5hgS4v7wMnLFodyR47yMtj2w+UAZB+0CiqyHct2q543i7Bi4/aMIegorCCg==}
 
   body-parser@2.4.0:
     resolution: {integrity: sha512-Ifk1KcLrxaGt1occQagQNFNNOqRt1LFuehEnHHzB8Z6cRgIxRU1TBaiIsUiCdA+gy5PL7Y1IX31DNKkRmxtXjQ==}
@@ -1934,8 +1928,6 @@ snapshots:
   batch@0.6.1: {}
 
   binary-search-bounds@1.0.0: {}
-
-  binary-search-bounds@2.0.4: {}
 
   body-parser@2.4.0(supports-color@8.1.1):
     dependencies:
