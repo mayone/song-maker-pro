@@ -87,7 +87,11 @@ define(["../../style/interface.scss"], function (interfaceStyle) {
 	};
 
 	SoundSelection.prototype.setInstrument = function(inst){
-		this._lastInstrument = this._currentInstrument;
+		// A click during a recording must not change the sound that cancel returns to.
+		// That sound is the sampler itself when the user records again from it.
+		if (!this._buttons.classList.contains("Recording")) {
+			this._lastInstrument = this._currentInstrument;
+		}
 		this._currentInstrument = inst;
 		//remove the currently active element
 		var activeEl = this._buttons.querySelector(".Active");

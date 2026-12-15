@@ -19,6 +19,16 @@ function map_range(value, low1, high1, low2, high2) {
     return low2 + (high2 - low2) * (value - low1) / (high1 - low1);
 }
 
+function getOnset(buffer) {
+    var data = buffer.getChannelData(0);
+    for (var i = 0; i < data.length; i++) {
+        if (Math.abs(data[i]) > 0.01) {
+            return i / buffer.sampleRate;
+        }
+    }
+    return 0;
+}
+
 define(["../../style/mic.scss", "./Waveform", "tone"],
 	function (micStyle, Waveform, Tone) {
         //const SimpleSynth = Tone.PolySynth;
@@ -123,19 +133,32 @@ define(["../../style/mic.scss", "./Waveform", "tone"],
 	};
 
 	MicOverlay.prototype.open = function() {
+        if (this._mic) {
+            return;
+        }
         this._isCancelled = false;
 		//start the microphone
 		this._waveform.clear();
         this._element.classList.add("Visible");
-        this._mic = new Tone.UserMedia().connect(this._recorder);
-        this._mic.open().then(() => {
+        var mic = this._mic = new Tone.UserMedia().connect(this._recorder);
+        mic.open().then(() => {
+            // The overlay was cancelled while the browser asked for the mic
+            if (this._mic !== mic) {
+                mic.close();
+                return;
+            }
             this.meter();
 			this._countDownNumber = 0;
 			this.countDown();
 
         }).catch(e => {
+            if (this._mic !== mic) {
+                return;
+            }
             // promise is rejected when the user doesn't have or allow mic access
-            this.close();
+            // Cancel, not close: oncancel switches back to the previous sound, and
+            // close would keep the sampler, which has no recording to play
+            this.cancel();
             var samplerBtn = document.getElementById('Sampler');
             samplerBtn.classList.remove('Active');
             samplerBtn.style.opacity = 0.5;
@@ -227,8 +250,14 @@ define(["../../style/mic.scss", "./Waveform", "tone"],
 		//this._recorder.stop();
         //get the duration
 		this.duration = this._recorder.duration;
-        this.onset = this._recorder.onset;
+        // The recorder never started when the mic was blocked or the countdown
+        // was cancelled, and Tone.Recorder.stop() would reject
+        if (this._recorder.state !== "started") {
+            this.closeMic();
+            return;
+        }
         const recording = await this._recorder.stop();
+        this.closeMic();
         let fileReader = new FileReader();
         const audioContext = new AudioContext();
         fileReader.onloadend = () => {
@@ -236,6 +265,7 @@ define(["../../style/mic.scss", "./Waveform", "tone"],
             // Convert array buffer into audio buffer
             audioContext.decodeAudioData(arrayBuffer, (audioBuffer) => {
                 this.buffer = audioBuffer;
+                this.onset = getOnset(audioBuffer);
                 // const player = new Tone.Player(audioBuffer).toDestination();
                 // player.start(0)
                 this.onclose();
@@ -248,7 +278,10 @@ define(["../../style/mic.scss", "./Waveform", "tone"],
 	};
 
 	MicOverlay.prototype.closeMic = function() {
-		//this._recorder.close();
+		if (this._mic) {
+			this._mic.dispose();
+			this._mic = null;
+		}
 	};
 
 	return MicOverlay;

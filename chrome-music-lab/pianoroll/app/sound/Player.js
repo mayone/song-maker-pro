@@ -47,6 +47,14 @@ function (Piano, Synth, Tone) {
 	};
 
 	Player.prototype.setBuffer = function(buffer, duration, onset){
+        if (buffer && onset > 0) {
+            var start = Math.min(Math.round(onset * buffer.sampleRate), buffer.length - 1);
+            var trimmed = Tone.context.createBuffer(buffer.numberOfChannels, buffer.length - start, buffer.sampleRate);
+            for (var channel = 0; channel < buffer.numberOfChannels; channel++) {
+                trimmed.getChannelData(channel).set(buffer.getChannelData(channel).subarray(start));
+            }
+            buffer = trimmed;
+        }
         this._sampler.add('C3', buffer)
 	};
 

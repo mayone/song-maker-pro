@@ -95,14 +95,16 @@
   // bugfix: add dummy listener to document to enable touch events on iOS
   document.addEventListener(event, function () {});
 
-  start.addEventListener(
-    event,
-    function firstTouch() {
-      innerDiv.style.display = "none";
-      outerDiv.style.display = "none";
+  function firstTouch() {
+    innerDiv.style.display = "none";
+    outerDiv.style.display = "none";
 
-      start.removeEventListener(event, firstTouch, false);
-    },
-    false
-  );
+    start.removeEventListener(event, firstTouch, false);
+    start.removeEventListener("click", firstTouch, false);
+  }
+
+  start.addEventListener(event, firstTouch, false);
+  // A touch-screen laptop or Chromebook also has a mouse or trackpad, which
+  // sends a click but no touchend
+  start.addEventListener("click", firstTouch, false);
 })();
