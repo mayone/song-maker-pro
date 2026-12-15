@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { access, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { APPS } from '../scripts/apps.mjs'
 import { assemble, buildApps, pnpmVersionFrom } from '../scripts/build.mjs'
 
@@ -43,6 +44,14 @@ test('pnpmVersionFrom rejects a package.json without packageManager', () => {
 
 test('APPS lists the three apps that go online', () => {
   assert.deepEqual(APPS.map((app) => app.name), ['songmaker', 'arpeggios', 'pianoroll'])
+})
+
+test('every app that has a LICENSE ships it at /<app>/LICENSE', async () => {
+  const appsDir = fileURLToPath(new URL('../apps', import.meta.url))
+  for (const { name, copy } of APPS) {
+    const ships = copy.some(({ from, to = from }) => from === 'LICENSE' && to === 'LICENSE')
+    assert.equal(ships, await exists(join(appsDir, name, 'LICENSE')), name)
+  }
 })
 
 test('assemble copies the site and each app into out/<app>/', async () => {
