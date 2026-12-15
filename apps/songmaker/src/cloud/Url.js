@@ -27,11 +27,11 @@ export class Url extends EventEmitter {
     notifyChange() {
         if (window.location.pathname.includes('/song/')) {
             const pathSplit = window.location.pathname.split('/')
-            const id = pathSplit[pathSplit.length - 1]
+            const id = pathSplit.filter(Boolean).pop()
             this.emit('change', id)
         }
-        if (window.location.pathname === '/') {
-            window.location = '/'
+        if (window.location.pathname === `${SITE_URL_PATH}/`) {
+            window.location = `${SITE_URL_PATH}/`
         }
     }
     setId(id) {

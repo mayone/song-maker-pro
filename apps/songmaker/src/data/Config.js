@@ -3,7 +3,7 @@ export const TITLE = 'Song Maker'
 export const PulsesPerQuarter = 960
 
 // export const SITE_URL_PATH = '/Song-Maker'
-export const SITE_URL_PATH = ''
+export const SITE_URL_PATH = '/songmaker'
 
 // Songs are saved to and loaded from the live Song Maker. Its endpoints do not
 // allow cross-origin requests, so the dev server forwards these same-origin

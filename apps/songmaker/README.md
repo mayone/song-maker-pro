@@ -15,8 +15,8 @@
 ---
 
 #### Run on Dev Server
-- `pnpm start`, then open http://localhost:9000/
-- **Save** stores the song on the live Song Maker (https://musiclab.chromeexperiments.com/Song-Maker/). The share link and the embed code point at the site you saved from (here http://localhost:9000/song/<id>), so they open only while this server runs
+- `pnpm start`, then open http://localhost:9000/songmaker/ (http://localhost:9000/ redirects there)
+- **Save** stores the song on the live Song Maker (https://musiclab.chromeexperiments.com/Song-Maker/). The share link and the embed code point at the site you saved from (here http://localhost:9000/songmaker/song/<id>), so they open only while this server runs
     - Saved songs are public, and this project has no way to delete them
-- Open http://localhost:9000/song/<id> to play a saved song with this build
+- Open http://localhost:9000/songmaker/song/<id> to play a saved song with this build
 - Only the dev server forwards the save and load requests to the live site, so a build served from `dist/` cannot save or load songs
