@@ -64,7 +64,7 @@ export class TopBar extends EventEmitter {
 
         this.backButton = document.createElement('button')
         this.backButton.id = 'header-back'
-        this.backButton.setAttribute('aria-label', 'Back to Music Lab website')
+        this.backButton.setAttribute('aria-label', 'Back to Music Pro')
         this.backButton.textContent = 'Back'
         this.container.appendChild(this.backButton)
         this.backButton.addEventListener('click', e => {
