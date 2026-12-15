@@ -32,7 +32,7 @@ Sounds travel through the air like waves through water – but a lot faster. The
 
 ## Licenses
 
-- `apps/arpeggios`, `apps/melodymaker`, `apps/soundwaves`: Apache License 2.0, from googlecreativelab/chrome-music-lab at `fd9aa84`. See `LICENSE` in each folder.
+- `apps/arpeggios`, `apps/melodymaker`, `apps/soundwaves`: code from googlecreativelab/chrome-music-lab at `fd9aa84`, Apache License 2.0 (see `LICENSE` in each folder). The libraries under `third_party/` keep their own licenses (MIT; see the license file or `package.json` in each one). `apps/arpeggios/audio/` and `apps/arpeggios/fonts/` were copied from the Chrome Music Lab site in [#15](https://github.com/mayone/music-pro/pull/15); their license has not been checked.
 - `apps/pianoroll`: based on Apache-2.0 code from googlecreativelab/chrome-music-lab at `fd9aa84` (see `apps/pianoroll/LICENSE`). Since [#18](https://github.com/mayone/music-pro/pull/18) the app code follows the live site's code, with fixes from [#20](https://github.com/mayone/music-pro/pull/20). 20 of the 22 JavaScript files under `app/` carry Google's Apache-2.0 header. `app/interface/Overlay.js` has no header, as in upstream. `app/Touchstart.js` came from the live site and carries no license notice.
 - `apps/songmaker`: no open-source license. The code was restored from the live Song Maker site; Song Maker is not in Google's open-source chrome-music-lab repository.
 
