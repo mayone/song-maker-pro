@@ -41,13 +41,18 @@ export async function assemble({ appsDir, siteDir, outDir, apps }) {
 
 if (import.meta.main) {
   const root = fileURLToPath(new URL('..', import.meta.url))
+  const appsDir = join(root, 'apps')
   const expected = pnpmVersionFrom(JSON.parse(await readFile(join(root, 'package.json'), 'utf8')))
-  const actual = execFileSync('pnpm', ['--version'], { encoding: 'utf8' }).trim()
-  console.log(`pnpm ${actual}`)
-  if (actual !== expected) {
-    console.error(`pnpm ${actual} is running, but package.json asks for pnpm ${expected}`)
-    process.exit(1)
+  for (const { name } of APPS) {
+    // At the repo root pnpm switches itself to the packageManager version, so
+    // check the pnpm that actually runs in each app folder.
+    const actual = execFileSync('pnpm', ['--version'], { cwd: join(appsDir, name), encoding: 'utf8' }).trim()
+    console.log(`pnpm ${actual} in apps/${name}`)
+    if (actual !== expected) {
+      console.error(`pnpm ${actual} runs in apps/${name}, but package.json asks for pnpm ${expected}`)
+      process.exit(1)
+    }
   }
-  buildApps({ appsDir: join(root, 'apps'), apps: APPS })
-  await assemble({ appsDir: join(root, 'apps'), siteDir: join(root, 'site'), outDir: join(root, 'out'), apps: APPS })
+  buildApps({ appsDir, apps: APPS })
+  await assemble({ appsDir, siteDir: join(root, 'site'), outDir: join(root, 'out'), apps: APPS })
 }
