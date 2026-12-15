@@ -47,8 +47,6 @@ function (Piano, Synth, Tone) {
 	};
 
 	Player.prototype.setBuffer = function(buffer, duration, onset){
-        // Start the sample at the onset, as the 2016 Sampler.js did, so each note
-        // does not first play the silence before the recorded sound
         if (buffer && onset > 0) {
             var start = Math.min(Math.round(onset * buffer.sampleRate), buffer.length - 1);
             var trimmed = Tone.context.createBuffer(buffer.numberOfChannels, buffer.length - start, buffer.sampleRate);

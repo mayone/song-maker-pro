@@ -19,8 +19,6 @@ function map_range(value, low1, high1, low2, high2) {
     return low2 + (high2 - low2) * (value - low1) / (high1 - low1);
 }
 
-// The time in seconds of the first sample louder than 0.01, the same
-// threshold as the onset of the 2016 Recorder.js
 function getOnset(buffer) {
     var data = buffer.getChannelData(0);
     for (var i = 0; i < data.length; i++) {
@@ -135,8 +133,6 @@ define(["../../style/mic.scss", "./Waveform", "tone"],
 	};
 
 	MicOverlay.prototype.open = function() {
-        // A second click while the browser asks for the mic or the countdown runs
-        // would open another stream and start the recorder twice
         if (this._mic) {
             return;
         }
@@ -159,7 +155,7 @@ define(["../../style/mic.scss", "./Waveform", "tone"],
             if (this._mic !== mic) {
                 return;
             }
-            // promise is rejected when the user doesn't have or allow mic access.
+            // promise is rejected when the user doesn't have or allow mic access
             // Cancel, not close: oncancel switches back to the previous sound, and
             // close would keep the sampler, which has no recording to play
             this.cancel();
@@ -282,8 +278,6 @@ define(["../../style/mic.scss", "./Waveform", "tone"],
 	};
 
 	MicOverlay.prototype.closeMic = function() {
-		// Stop the mic tracks and disconnect them from the recorder, so the
-		// browser's mic indicator turns off and the next recording has 1 stream
 		if (this._mic) {
 			this._mic.dispose();
 			this._mic = null;
