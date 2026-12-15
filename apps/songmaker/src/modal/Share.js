@@ -1,7 +1,7 @@
 import shareHtml from './share.html'
 import { Modal } from './Modal'
 import { GA } from 'functions/GA'
-import { LIVE_SITE_URL } from '../data/Config'
+import { SITE_URL_PATH } from '../data/Config'
 import 'style/modal-share.scss'
 
 export class ShareModal extends Modal {
@@ -89,7 +89,7 @@ export class ShareModal extends Modal {
         this.setTryCopy('copy-link', '.short-url')
         this.setTryCopy('copy-iframe', '.iframe-code')
         document.getElementById('share-facebook').addEventListener('click', () => {
-            const text = 'Check out this song I created with Song Maker%20%23songmaker%20%23chromemusiclab'
+            const text = 'Check out this song I created with Song Maker%20%23songmaker'
             const fbURL = `https://www.facebook.com/sharer.php?u=${this.shortUrl}&quote=${text}`
             this.popup(fbURL, 570, 520)
 
@@ -97,7 +97,7 @@ export class ShareModal extends Modal {
         })
 
         document.getElementById('share-twitter').addEventListener('click', () => {
-            const text = 'Check out this song I created with Song Maker → ' + this.shortUrl + '%20%23songmaker%20%23chromemusiclab'
+            const text = 'Check out this song I created with Song Maker → ' + this.shortUrl + '%20%23songmaker'
             const twitURL = `https://twitter.com/intent/tweet?text=${text}`
             this.popup(twitURL, 253, 600)
 
@@ -132,13 +132,14 @@ export class ShareModal extends Modal {
     populateData(result) {
         var sUrl = this.expandable.querySelector('.short-url')
         var embedArea = this.expandable.querySelector('.iframe-code')
-        // The song is saved on the live site, so embed it from there
-        var embedCode = '<iframe width="560" height="315" src="' + `${LIVE_SITE_URL}/embed/` + result.id + '" frameborder="0" allowfullscreen></iframe>'
+        const siteUrl = window.location.origin + SITE_URL_PATH
+        const songUrl = `${siteUrl}/song/${result.id}`
+        var embedCode = '<iframe width="560" height="315" src="' + `${siteUrl}/embed/` + result.id + '" frameborder="0" allowfullscreen></iframe>'
         this.currentId = result.id
         this.element.classList.add('data-loaded')
         this.element.querySelector('.saved-circle').classList.add('done')
-        this.shortUrl = result.url
-        sUrl.value = result.url
+        this.shortUrl = songUrl
+        sUrl.value = songUrl
         sUrl.removeAttribute('disabled')
         embedArea.value = embedCode
     }
