@@ -1,8 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "npm install --global pnpm@12.29.0",
-  "buildCommand": "node scripts/build.mjs",
+  "installCommand": "npm install --global --allow-scripts=pnpm pnpm@12.29.0",
+  "buildCommand": "PATH=\"$(npm prefix -g)/bin:$PATH\" node scripts/build.mjs",
   "outputDirectory": "out",
   "routes": [
     {
