@@ -12,7 +12,7 @@ Music experiments you can play in the browser. Adapted from Google Creative Lab'
 | `apps/melodymaker` | Melody Maker | webpack, old toolchain | googlecreativelab/chrome-music-lab at `fd9aa84` |
 | `apps/soundwaves` | Sound Waves | gulp, old toolchain | googlecreativelab/chrome-music-lab at `fd9aa84` |
 
-Each app has its own `package.json` and lockfile. To build and run an app, see the README in its folder.
+Each app has its own `package.json`. Song Maker, Arpeggios and Piano Roll build with pnpm from their own lockfile. Melody Maker and Sound Waves still use their old toolchains and are not built or deployed yet; see [#22](https://github.com/mayone/music-pro/issues/22). To build and run an app, see the README in its folder.
 
 ### Arpeggios
 
