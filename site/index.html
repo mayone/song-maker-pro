@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="Music experiments you can play in your browser.">
+	<title>Music Pro</title>
+	<style>
+		:root {
+			--paper: #f6f8fb;
+			--ink: #1c2b4a;
+			--muted: #56627a;
+			--line: #c9d3e2;
+			--wash: #e9eef6;
+			--focus: #3f5bd8;
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			margin: 0;
+			background: var(--paper);
+			color: var(--ink);
+			font: 400 1.0625rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+		}
+
+		main,
+		footer {
+			width: min(40rem, 100% - 2.5rem);
+			margin-inline: auto;
+		}
+
+		header {
+			padding: clamp(3rem, 10vw, 6rem) 0 2.25rem;
+		}
+
+		h1 {
+			margin: 0;
+			font-size: clamp(2.6rem, 9vw, 4rem);
+			font-weight: 800;
+			letter-spacing: -0.035em;
+			line-height: 1;
+		}
+
+		header p {
+			margin: 0.9rem 0 0;
+			color: var(--muted);
+			font-size: 1.2rem;
+		}
+
+		ul {
+			display: grid;
+			gap: 1rem;
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+
+		.app {
+			display: grid;
+			grid-template-columns: 4.5rem 1fr;
+			gap: 1.25rem;
+			align-items: center;
+			padding: 1.25rem 1.4rem;
+			border: 2px solid var(--ink);
+			border-radius: 1rem;
+			color: inherit;
+			text-decoration: none;
+			background: #fff;
+		}
+
+		.app:hover {
+			background: var(--wash);
+		}
+
+		.app:focus-visible,
+		footer a:focus-visible {
+			outline: 3px solid var(--focus);
+			outline-offset: 3px;
+		}
+
+		.app svg {
+			width: 4.5rem;
+			height: 4.5rem;
+		}
+
+		.app h2 {
+			margin: 0;
+			font-size: 1.3rem;
+			font-weight: 700;
+			letter-spacing: -0.01em;
+		}
+
+		.app p {
+			margin: 0.3rem 0 0;
+			color: var(--muted);
+		}
+
+		footer {
+			padding: 3rem 0 4rem;
+			color: var(--muted);
+			font-size: 0.95rem;
+		}
+
+		footer p {
+			margin: 0 0 0.6rem;
+		}
+
+		footer a {
+			color: var(--ink);
+		}
+
+		.links {
+			display: flex;
+			gap: 1.5rem;
+		}
+
+		@media (max-width: 30rem) {
+			.app {
+				grid-template-columns: 3.25rem 1fr;
+				gap: 1rem;
+				padding: 1rem;
+			}
+
+			.app svg {
+				width: 3.25rem;
+				height: 3.25rem;
+			}
+		}
+	</style>
+</head>
+
+<body>
+	<main>
+		<header>
+			<h1>Music Pro</h1>
+			<p>Music experiments you can play in your browser.</p>
+		</header>
+		<ul>
+			<li>
+				<a class="app" href="/songmaker/">
+					<svg viewBox="0 0 48 48" aria-hidden="true">
+						<path d="M4 4h40v40H4z" fill="#fff" stroke="#c9d3e2" />
+						<path d="M12 4v40M20 4v40M28 4v40M36 4v40M4 12h40M4 20h40M4 28h40M4 36h40" stroke="#c9d3e2" />
+						<rect x="4" y="36" width="8" height="8" fill="#e8475f" />
+						<rect x="12" y="28" width="8" height="8" fill="#f5a623" />
+						<rect x="20" y="20" width="8" height="8" fill="#2bb3a3" />
+						<rect x="28" y="12" width="8" height="8" fill="#4c6ef5" />
+						<rect x="36" y="4" width="8" height="8" fill="#8e5bd6" />
+					</svg>
+					<div>
+						<h2>Song Maker</h2>
+						<p>Make a song by adding notes to a grid, then share it with a link.</p>
+					</div>
+				</a>
+			</li>
+			<li>
+				<a class="app" href="/arpeggios/">
+					<svg viewBox="0 0 48 48" aria-hidden="true">
+						<circle cx="24" cy="24" r="19" fill="none" stroke="#c9d3e2" stroke-width="2" />
+						<circle cx="24" cy="5" r="4" fill="#e8475f" />
+						<circle cx="40.5" cy="14.5" r="4" fill="#c9d3e2" />
+						<circle cx="40.5" cy="33.5" r="4" fill="#f5a623" />
+						<circle cx="24" cy="43" r="4" fill="#c9d3e2" />
+						<circle cx="7.5" cy="33.5" r="4" fill="#2bb3a3" />
+						<circle cx="7.5" cy="14.5" r="4" fill="#c9d3e2" />
+						<circle cx="24" cy="24" r="6" fill="#1c2b4a" />
+					</svg>
+					<div>
+						<h2>Arpeggios</h2>
+						<p>Play a chord one note at a time. Tap the wheel to explore major and minor chords.</p>
+					</div>
+				</a>
+			</li>
+			<li>
+				<a class="app" href="/pianoroll/">
+					<svg viewBox="0 0 48 48" aria-hidden="true">
+						<path d="M4 4h6v40H4z" fill="#1c2b4a" />
+						<rect x="14" y="8" width="18" height="5" rx="2.5" fill="#4c6ef5" />
+						<rect x="22" y="17" width="22" height="5" rx="2.5" fill="#8e5bd6" />
+						<rect x="14" y="26" width="10" height="5" rx="2.5" fill="#2bb3a3" />
+						<rect x="28" y="35" width="14" height="5" rx="2.5" fill="#f5a623" />
+					</svg>
+					<div>
+						<h2>Piano Roll</h2>
+						<p>Watch the notes of a piece flow by, scrub back and forth, and change the sounds.</p>
+					</div>
+				</a>
+			</li>
+		</ul>
+	</main>
+	<footer>
+		<p>Adapted from <a href="https://musiclab.chromeexperiments.com">Chrome Music Lab</a> by Google Creative Lab. This is not an official Google product.</p>
+		<p class="links"><a href="https://github.com/mayone/music-pro">Source code</a><a href="https://github.com/mayone/music-pro#licenses">Licenses</a></p>
+	</footer>
+</body>
+
+</html>
