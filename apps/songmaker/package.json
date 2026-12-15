@@ -2,7 +2,6 @@
   "name": "my-webpack-project",
   "version": "1.0.0",
   "main": "index.html",
-  "license": "MIT",
   "dependencies": {
     "@tweenjs/tween.js": "^25.0.0",
     "audiobuffer-to-wav": "^1.0.0",
