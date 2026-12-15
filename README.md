@@ -30,6 +30,10 @@ Originally, a piano roll was a roll of paper that you fed into a self-playing pi
 
 Sounds travel through the air like waves through water – but a lot faster. The blue dots represent air molecules bouncing back and forth as sound travels through them. Tap the magnifying glass to zoom in and see a red line graphing the position of one molecule, tracing the shape of the wave.
 
+## Build the site
+
+The site needs Node.js 26 and pnpm 12.29.0. `pnpm build` at the repo root builds Song Maker, Arpeggios and Piano Roll and puts the whole site, with the landing page from `site/`, into `out/`. `pnpm test` runs the tests in `tests/`.
+
 ## Licenses
 
 - `apps/arpeggios`, `apps/melodymaker`, `apps/soundwaves`: code from googlecreativelab/chrome-music-lab at `fd9aa84`, Apache License 2.0 (see `LICENSE` in each folder). The libraries under `third_party/` keep their own licenses (MIT; see the license file or `package.json` in each one). `apps/arpeggios/audio/` and `apps/arpeggios/fonts/` were copied from the Chrome Music Lab site in [#15](https://github.com/mayone/music-pro/pull/15); their license has not been checked.
