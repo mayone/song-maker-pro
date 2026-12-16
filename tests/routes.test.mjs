@@ -4,6 +4,11 @@ import { readFile } from 'node:fs/promises'
 
 const { routes } = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'))
 
+function responseHeaders(route) {
+  const sets = (route.transforms ?? []).filter((transform) => transform.type === 'response.headers' && transform.op === 'set')
+  return Object.fromEntries(sets.map((transform) => [transform.target.key.toLowerCase(), transform.args]))
+}
+
 function resolve(method, path) {
   for (const route of routes) {
     if (route.handle) continue
@@ -11,7 +16,7 @@ function resolve(method, path) {
     const match = new RegExp(route.src, 'i').exec(path)
     if (!match) continue
     const fill = (value) => value?.replace(/\$(\d+)/g, (_, n) => match[Number(n)])
-    return { dest: fill(route.dest), status: route.status, location: fill(route.headers?.Location) }
+    return { dest: fill(route.dest), status: route.status, location: fill(route.headers?.Location), responseHeaders: responseHeaders(route) }
   }
   return null
 }
@@ -52,8 +57,25 @@ test('has exactly three forwarding routes', () => {
 
 test('deletes the cookie header on every forwarded request', () => {
   for (const route of forwardRoutes) {
-    assert.deepEqual(route.transforms, [{ type: 'request.headers', op: 'delete', target: { key: 'cookie' } }])
+    const requestTransforms = route.transforms.filter((transform) => transform.type === 'request.headers')
+    assert.deepEqual(requestTransforms, [{ type: 'request.headers', op: 'delete', target: { key: 'cookie' } }])
   }
+})
+
+test('keeps every forwarded response from running as a page on the site', () => {
+  for (const [method, path] of [
+    ['POST', '/Song-Maker/save'],
+    ['POST', '/Song-Maker/data/6050462171791360'],
+    ['GET', '/song-maker-midifiles-prod/6050462171791360.mid'],
+  ]) {
+    const { responseHeaders } = resolve(method, path)
+    assert.equal(responseHeaders['content-security-policy'], 'sandbox', `${method} ${path}`)
+    assert.equal(responseHeaders['x-content-type-options'], 'nosniff', `${method} ${path}`)
+  }
+})
+
+test('labels forwarded song data as JSON instead of the HTML type Google sends', () => {
+  assert.equal(resolve('POST', '/Song-Maker/data/6050462171791360').responseHeaders['content-type'], 'application/json')
 })
 
 test('redirects an app folder without the trailing slash', () => {
