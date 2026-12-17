@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { access, chmod, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { access, chmod, cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -180,10 +180,13 @@ test('main builds nothing when the wrong pnpm runs', async (t) => {
 })
 
 test('node scripts/build.mjs runs the build and stops at a wrong pnpm', async (t) => {
+  const { root } = await fixture(t)
+  for (const path of ['scripts', 'package.json']) await cp(join(repoRoot, path), join(root, path), { recursive: true })
   const bin = await tempDir(t)
   await writeFile(join(bin, 'pnpm'), '#!/bin/sh\necho 0.0.0\n')
   await chmod(join(bin, 'pnpm'), 0o755)
-  const result = spawnSync(process.execPath, [join(repoRoot, 'scripts/build.mjs')], { env: { PATH: bin }, encoding: 'utf8' })
+  const result = spawnSync(process.execPath, [join(root, 'scripts/build.mjs')], { env: { PATH: bin }, encoding: 'utf8' })
   assert.equal(result.status, 1)
   assert.match(result.stderr, /pnpm 0\.0\.0 runs in apps\/songmaker, but package\.json asks for pnpm \d+\.\d+\.\d+/)
+  assert.ok(!(await exists(join(root, 'out'))))
 })
