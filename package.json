@@ -1,0 +1,10 @@
+{
+  "name": "music-pro",
+  "private": true,
+  "packageManager": "pnpm@12.29.0",
+  "engines": { "node": "26.x" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test \"tests/*.test.mjs\""
+  }
+}

@@ -33,7 +33,7 @@ module.exports = {
     output: {
         path: path.resolve(__dirname, 'dist'),
         filename: 'build/[name].js',
-        publicPath: '/',
+        publicPath: '/songmaker/',
         clean: true,
         // library: "songmaker"
     },
@@ -51,8 +51,19 @@ module.exports = {
         client: {
             overlay: { warnings: false, runtimeErrors: false }
         },
-        // /song/<id> and /embed/<id> are app pages
-        historyApiFallback: true,
+        // /songmaker/song/<id> and /songmaker/embed/<id> are app pages
+        historyApiFallback: { index: '/songmaker/index.html' },
+        setupMiddlewares: (middlewares) => {
+            middlewares.unshift({
+                name: 'app-root',
+                middleware: (req, res, next) => {
+                    if (req.url !== '/') return next()
+                    res.writeHead(302, { Location: '/songmaker/' })
+                    res.end()
+                }
+            })
+            return middlewares
+        },
         // Save and load songs with the live Song Maker. Its save and data
         // endpoints send no CORS headers, and its MIDI bucket allows only its
         // own origin, so the browser must reach them through this server.

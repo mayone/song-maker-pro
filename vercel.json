@@ -1,0 +1,43 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm install --global --allow-scripts=pnpm pnpm@12.29.0",
+  "buildCommand": "PATH=\"$(npm prefix -g)/bin:$PATH\" node scripts/build.mjs",
+  "outputDirectory": "out",
+  "routes": [
+    {
+      "src": "^/Song-Maker/save$",
+      "methods": ["POST"],
+      "dest": "https://musiclab.chromeexperiments.com/Song-Maker/save",
+      "transforms": [
+        { "type": "request.headers", "op": "delete", "target": { "key": "cookie" } },
+        { "type": "response.headers", "op": "set", "target": { "key": "content-security-policy" }, "args": "sandbox" },
+        { "type": "response.headers", "op": "set", "target": { "key": "x-content-type-options" }, "args": "nosniff" }
+      ]
+    },
+    {
+      "src": "^/Song-Maker/data/(\\d+)$",
+      "methods": ["POST"],
+      "dest": "https://musiclab.chromeexperiments.com/Song-Maker/data/$1",
+      "transforms": [
+        { "type": "request.headers", "op": "delete", "target": { "key": "cookie" } },
+        { "type": "response.headers", "op": "set", "target": { "key": "content-security-policy" }, "args": "sandbox" },
+        { "type": "response.headers", "op": "set", "target": { "key": "x-content-type-options" }, "args": "nosniff" },
+        { "type": "response.headers", "op": "set", "target": { "key": "content-type" }, "args": "application/json" }
+      ]
+    },
+    {
+      "src": "^/song-maker-midifiles-prod/(\\d+)\\.mid$",
+      "methods": ["GET"],
+      "dest": "https://storage.googleapis.com/song-maker-midifiles-prod/$1.mid",
+      "transforms": [
+        { "type": "request.headers", "op": "delete", "target": { "key": "cookie" } },
+        { "type": "response.headers", "op": "set", "target": { "key": "content-security-policy" }, "args": "sandbox" },
+        { "type": "response.headers", "op": "set", "target": { "key": "x-content-type-options" }, "args": "nosniff" }
+      ]
+    },
+    { "src": "^/(songmaker|arpeggios|pianoroll)$", "status": 308, "headers": { "Location": "/$1/" } },
+    { "handle": "filesystem" },
+    { "src": "^/songmaker/(song|embed)/[^/]+/?$", "dest": "/songmaker/index.html" }
+  ]
+}
