@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
+import { APPS } from '../scripts/apps.mjs'
 
 const { routes } = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'))
 
@@ -9,23 +10,45 @@ function responseHeaders(route) {
   return Object.fromEntries(sets.map((transform) => [transform.target.key.toLowerCase(), transform.args]))
 }
 
-function resolve(method, path) {
+const siteFiles = new Set(['/index.html', ...APPS.map(({ name }) => `/${name}/index.html`)])
+
+function fileFor(pathname) {
+  return [pathname, `${pathname.replace(/\/$/, '')}/index.html`].find((candidate) => siteFiles.has(candidate))
+}
+
+function isExternal(dest) {
+  return Boolean(dest) && !/^\/(?!\/)/.test(dest)
+}
+
+function resolve(method, url) {
+  const { pathname, search } = new URL(url, 'https://site.test')
   for (const route of routes) {
-    if (route.handle) continue
+    if (route.handle) {
+      assert.equal(route.handle, 'filesystem')
+      const file = fileFor(pathname)
+      if (file) return { file }
+      continue
+    }
     if (route.methods && !route.methods.includes(method)) continue
-    const match = new RegExp(route.src, 'i').exec(path)
+    const match = new RegExp(route.src, 'i').exec(pathname)
     if (!match) continue
     const fill = (value) => value?.replace(/\$(\d+)/g, (_, n) => match[Number(n)])
-    return { dest: fill(route.dest), status: route.status, location: fill(route.headers?.Location), responseHeaders: responseHeaders(route) }
+    const dest = fill(route.dest)
+    return {
+      dest: isExternal(dest) ? dest + search : dest,
+      status: route.status,
+      location: fill(route.headers?.Location),
+      responseHeaders: responseHeaders(route),
+    }
   }
   return null
 }
 
 function forwarded(result) {
-  return Boolean(result?.dest?.startsWith('https://'))
+  return isExternal(result?.dest)
 }
 
-const forwardRoutes = routes.filter((route) => route.dest?.startsWith('https://'))
+const forwardRoutes = routes.filter((route) => isExternal(route.dest))
 
 test('forwards a save to the live Song Maker', () => {
   assert.equal(resolve('POST', '/Song-Maker/save').dest, 'https://musiclab.chromeexperiments.com/Song-Maker/save')
@@ -80,9 +103,11 @@ test('labels forwarded song data as JSON instead of the HTML type Google sends',
 
 test('redirects an app folder without the trailing slash', () => {
   for (const app of ['songmaker', 'arpeggios', 'pianoroll']) {
-    const result = resolve('GET', `/${app}`)
-    assert.equal(result.status, 308)
-    assert.equal(result.location, `/${app}/`)
+    for (const path of [`/${app}`, `/${app}?x=1`]) {
+      const result = resolve('GET', path)
+      assert.equal(result.status, 308, path)
+      assert.equal(result.location, `/${app}/`, path)
+    }
   }
 })
 
@@ -92,14 +117,23 @@ test('redirects an app folder in another case to the lowercase folder', () => {
   }
 })
 
-test('does not redirect an app folder with its trailing slash or a file in it', () => {
+test('serves the page of an app folder with its trailing slash, with or without a query', () => {
   for (const app of ['songmaker', 'arpeggios', 'pianoroll']) {
-    for (const path of [`/${app}/`, `/${app}/index.html`]) assert.equal(resolve('GET', path), null, path)
+    for (const path of [`/${app}/`, `/${app}/index.html`, `/${app}/?x=1`]) {
+      assert.deepEqual(resolve('GET', path), { file: `/${app}/index.html` }, path)
+    }
   }
 })
 
+test('forwards the query of a forwarded request, because Vercel matches only the pathname', () => {
+  assert.equal(
+    resolve('GET', '/song-maker-midifiles-prod/6050462171791360.mid?x=1').dest,
+    'https://storage.googleapis.com/song-maker-midifiles-prod/6050462171791360.mid?x=1',
+  )
+})
+
 test('serves Song Maker for song and embed links', () => {
-  for (const path of ['/songmaker/song/6050462171791360', '/songmaker/embed/6050462171791360', '/songmaker/song/6050462171791360/']) {
+  for (const path of ['/songmaker/song/6050462171791360', '/songmaker/embed/6050462171791360', '/songmaker/song/6050462171791360/', '/songmaker/song/6050462171791360?x=1']) {
     assert.equal(resolve('GET', path).dest, '/songmaker/index.html', path)
   }
 })
@@ -113,6 +147,6 @@ test('does not serve Song Maker for a song or embed link without a numeric id', 
 test('checks real files before the Song Maker fallback', () => {
   const filesystem = routes.findIndex((route) => route.handle === 'filesystem')
   const fallback = routes.findIndex((route) => route.dest === '/songmaker/index.html')
-  const lastForward = routes.findLastIndex((route) => route.dest?.startsWith('https://'))
+  const lastForward = routes.findLastIndex((route) => isExternal(route.dest))
   assert.ok(lastForward < filesystem && filesystem < fallback)
 })
