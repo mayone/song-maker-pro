@@ -34,10 +34,11 @@ function resolve(method, url) {
     if (!match) continue
     const fill = (value) => value?.replace(/\$(\d+)/g, (_, n) => match[Number(n)])
     const dest = fill(route.dest)
+    const location = fill(route.headers?.Location)
     return {
       dest: isExternal(dest) ? dest + search : dest,
       status: route.status,
-      location: fill(route.headers?.Location),
+      location: location && location + search,
       responseHeaders: responseHeaders(route),
     }
   }
@@ -101,12 +102,12 @@ test('labels forwarded song data as JSON instead of the HTML type Google sends',
   assert.equal(resolve('POST', '/Song-Maker/data/6050462171791360').responseHeaders['content-type'], 'application/json')
 })
 
-test('redirects an app folder without the trailing slash', () => {
+test('redirects an app folder without the trailing slash and keeps the query', () => {
   for (const app of ['songmaker', 'arpeggios', 'pianoroll']) {
-    for (const path of [`/${app}`, `/${app}?x=1`]) {
+    for (const [path, location] of [[`/${app}`, `/${app}/`], [`/${app}?x=1`, `/${app}/?x=1`]]) {
       const result = resolve('GET', path)
       assert.equal(result.status, 308, path)
-      assert.equal(result.location, `/${app}/`, path)
+      assert.equal(result.location, location, path)
     }
   }
 })
