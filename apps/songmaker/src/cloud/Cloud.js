@@ -60,7 +60,7 @@ export class Cloud {
             if (ret.ok) {
                 return ret.arrayBuffer()
             } else {
-                window.location = SITE_URL_PATH
+                window.location = `${SITE_URL_PATH}/`
                 throw new Error(`could not load midi file ${id}`)
             }
         })
@@ -69,7 +69,7 @@ export class Cloud {
             if (ret.ok) {
                 return ret.json()
             } else {
-                window.location = SITE_URL_PATH
+                window.location = `${SITE_URL_PATH}/`
                 throw new Error(`could not load data file ${id}`)
             }
         })
