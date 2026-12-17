@@ -86,9 +86,27 @@ test('redirects an app folder without the trailing slash', () => {
   }
 })
 
+test('redirects an app folder in another case to the lowercase folder', () => {
+  for (const [path, location] of [['/SongMaker', '/songmaker/'], ['/ARPEGGIOS', '/arpeggios/'], ['/PianoRoll', '/pianoroll/']]) {
+    assert.equal(resolve('GET', path).location, location, path)
+  }
+})
+
+test('does not redirect an app folder with its trailing slash or a file in it', () => {
+  for (const app of ['songmaker', 'arpeggios', 'pianoroll']) {
+    for (const path of [`/${app}/`, `/${app}/index.html`]) assert.equal(resolve('GET', path), null, path)
+  }
+})
+
 test('serves Song Maker for song and embed links', () => {
   for (const path of ['/songmaker/song/6050462171791360', '/songmaker/embed/6050462171791360', '/songmaker/song/6050462171791360/']) {
     assert.equal(resolve('GET', path).dest, '/songmaker/index.html', path)
+  }
+})
+
+test('does not serve Song Maker for a song or embed link without a numeric id', () => {
+  for (const path of ['/songmaker/song/abc', '/songmaker/embed/abc', '/songmaker/song/12a', '/songmaker/song/', '/songmaker/embed/']) {
+    assert.equal(resolve('GET', path), null, path)
   }
 })
 

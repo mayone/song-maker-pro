@@ -10,7 +10,7 @@
 
 #### Build
 - `pnpm [dev|build]` to build for development/production into `dist/`
-    - The page loads its files from the site root (`/build/main.js`, `/audio/...`), so serve `dist/` from the root of a web server instead of opening `dist/index.html` as a file
+    - The page loads its files from `/songmaker/` (`/songmaker/build/main.js`, `/songmaker/audio/...`), so serve the contents of `dist/` at `/songmaker/` on a web server instead of opening `dist/index.html` as a file. `pnpm build` at the repo root puts them there in `out/`
 
 ---
 

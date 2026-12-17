@@ -36,8 +36,10 @@
         { "type": "response.headers", "op": "set", "target": { "key": "x-content-type-options" }, "args": "nosniff" }
       ]
     },
-    { "src": "^/(songmaker|arpeggios|pianoroll)$", "status": 308, "headers": { "Location": "/$1/" } },
+    { "src": "^/songmaker$", "status": 308, "headers": { "Location": "/songmaker/" } },
+    { "src": "^/arpeggios$", "status": 308, "headers": { "Location": "/arpeggios/" } },
+    { "src": "^/pianoroll$", "status": 308, "headers": { "Location": "/pianoroll/" } },
     { "handle": "filesystem" },
-    { "src": "^/songmaker/(song|embed)/[^/]+/?$", "dest": "/songmaker/index.html" }
+    { "src": "^/songmaker/(song|embed)/\\d+/?$", "dest": "/songmaker/index.html" }
   ]
 }
