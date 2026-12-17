@@ -57,8 +57,9 @@ module.exports = {
             middlewares.unshift({
                 name: 'app-root',
                 middleware: (req, res, next) => {
-                    if (req.url !== '/') return next()
-                    res.writeHead(302, { Location: '/songmaker/' })
+                    const { pathname, search } = new URL(req.url, 'http://localhost')
+                    if (pathname !== '/') return next()
+                    res.writeHead(302, { Location: `/songmaker/${search}` })
                     res.end()
                 }
             })
