@@ -1,6 +1,6 @@
 import * as Tone from 'tone'
 import { Waveform } from 'tone'
-import Pitchfinder from 'pitchfinder'
+import { createMcLeodPitchDetector } from 'mic/McLeodPitch'
 import { EventEmitter } from 'events'
 import { rAF } from 'grid/AnimationFrame'
 import { closestPitch, ftom, ftomFloat } from 'data/ScaleMap'
@@ -16,7 +16,7 @@ export class PitchDetect extends EventEmitter {
         microphone.connect(this.analyser)
 
         // const pitchWorker = new PitchWorker()
-        const getPitch = Pitchfinder.Macleod({ sampleRate: Tone.context.sampleRate })
+        const getPitch = createMcLeodPitchDetector({ sampleRate: Tone.context.sampleRate })
 
         this.levelMeter = false
         this.pitchMeter = false

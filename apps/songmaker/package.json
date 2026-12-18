@@ -7,7 +7,6 @@
     "audiobuffer-to-wav": "^1.0.0",
     "events": "^3.3.0",
     "midi-file": "^1.2.4",
-    "pitchfinder": "^2.3.4",
     "simplex-noise": "^4.0.3",
     "tinycolor2": "^1.6.0",
     "tone": "^15.1.22",

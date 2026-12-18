@@ -5,7 +5,6 @@ settings:
   excludeLinksFromLockfile: false
 
 patchedDependencies:
-  pitchfinder@2.3.4: 3c12b57d1ee96e8d5313e3fce0cc67ea713a3ec8ad4ea462a606195ba01824bf
   tone@15.1.22: 7ff2a534c2055a28ff87d1cf4e35ed066a7e6afb3abd983546812c206fc031b0
 
 importers:
@@ -24,9 +23,6 @@ importers:
       midi-file:
         specifier: ^1.2.4
         version: 1.2.4
-      pitchfinder:
-        specifier: ^2.3.4
-        version: 2.3.4(patch_hash=3c12b57d1ee96e8d5313e3fce0cc67ea713a3ec8ad4ea462a606195ba01824bf)
       simplex-noise:
         specifier: ^4.0.3
         version: 4.0.3
@@ -1213,9 +1209,6 @@ packages:
   picomatch@4.0.7:
     resolution: {integrity: sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==}
     engines: {node: '>=12'}
-
-  pitchfinder@2.3.4:
-    resolution: {integrity: sha512-GK1bWPaS1p2fB8ZUh1qXi/6iA55qxLoAS9NgqvReM5+tlUr1ch3dJvO9pikp7qpWLI7FlQBQhsl9eOwR6GAPwg==}
 
   pkijs@3.4.3:
     resolution: {integrity: sha512-V9kOzaItwDgqlryhXysQsAXUEKi5O7kqWUaP3dXI7MLvkPqWWMb4wVb1QAtmEDCKI+XIAINsZoNKMFF7sZb1eg==}
@@ -2787,8 +2780,6 @@ snapshots:
   picomatch@2.3.2: {}
 
   picomatch@4.0.7: {}
-
-  pitchfinder@2.3.4(patch_hash=3c12b57d1ee96e8d5313e3fce0cc67ea713a3ec8ad4ea462a606195ba01824bf): {}
 
   pkijs@3.4.3:
     dependencies:
